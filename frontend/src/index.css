@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-laresa-cocoa antialiased;
+  }
+  /* Focus for accessibility - visible ring, smooth transition */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-laresa-brown ring-offset-2 transition-shadow duration-200;
+  }
+  /* Smooth transitions for interactive elements */
+  button, a, [role="button"] {
+    @apply transition-colors duration-200;
+  }
+}
+
+/* RTL-friendly spacing for inline elements */
+[dir="rtl"] .inline-flex {
+  direction: rtl;
+}
+
+/* Toast - positioned center bottom, fade in */
+.animate-fade-in {
+  animation: toastFadeIn 0.3s ease-out forwards;
+}
+@keyframes toastFadeIn {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Skeleton shimmer for loading states */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    theme('colors.laresa.sand / 0.4') 0%,
+    theme('colors.laresa.sand / 0.7') 50%,
+    theme('colors.laresa.sand / 0.4') 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
