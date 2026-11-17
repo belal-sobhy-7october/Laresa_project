@@ -1,34 +1,26 @@
 const asyncHandler = require('express-async-handler');
 const ApiError = require('../utils/apiError');
-const ApiFeatures = require('../utils/apiFeatures');
 
+/**
+ * Generic CRUD handlers bound to the new PostgreSQL model interface:
+ *   count(filters, keyword), findAll({ filters, keyword, sort, page, limit }),
+ *   findById, create, updateById, deleteById — all return serialized data.
+ */
 exports.deleteOne = (Model) =>
   asyncHandler(async (req, res, next) => {
-    const { id } = req.params;
-    const document = await Model.findByIdAndDelete(id);
-
+    const document = await Model.deleteById(req.params.id);
     if (!document) {
-      return next(new ApiError(`No document for this id ${id}`, 404));
+      return next(new ApiError(`No document for this id ${req.params.id}`, 404));
     }
-
-    // Trigger "remove" event when update document
-    document.remove();
     res.status(204).send();
   });
 
 exports.updateOne = (Model) =>
   asyncHandler(async (req, res, next) => {
-    const document = await Model.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-    });
-
+    const document = await Model.updateById(req.params.id, req.body);
     if (!document) {
-      return next(
-        new ApiError(`No document for this id ${req.params.id}`, 404)
-      );
+      return next(new ApiError(`No document for this id ${req.params.id}`, 404));
     }
-    // Trigger "save" event when update document
-    document.save();
     res.status(200).json({ data: document });
   });
 
@@ -38,44 +30,43 @@ exports.createOne = (Model) =>
     res.status(201).json({ data: newDoc });
   });
 
-exports.getOne = (Model, populationOpt) =>
+exports.getOne = (Model) =>
   asyncHandler(async (req, res, next) => {
-    const { id } = req.params;
-    // 1) Build query
-    let query = Model.findById(id);
-    if (populationOpt) {
-      query = query.populate(populationOpt);
-    }
-
-    // 2) Execute query
-    const document = await query;
-
+    const document = await Model.findById(req.params.id);
     if (!document) {
-      return next(new ApiError(`No document for this id ${id}`, 404));
+      return next(new ApiError(`No document for this id ${req.params.id}`, 404));
     }
     res.status(200).json({ data: document });
   });
 
 exports.getAll = (Model, modelName = '') =>
   asyncHandler(async (req, res) => {
-    let filter = {};
-    if (req.filterObj) {
-      filter = req.filterObj;
+    const page = Number(req.query.page) || 1;
+    const limit = Math.min(Number(req.query.limit) || 50, 100); // hard cap
+    const keyword = req.query.keyword;
+    const sort = req.query.sort;
+
+    // Query-param filters (e.g. ?category=x&price[gte]=50) merged with
+    // route-level filters (req.filterObj). Column whitelisting inside the
+    // model rejects unknown fields, so this is injection-safe.
+    const EXCLUDED = new Set(['page', 'sort', 'limit', 'fields', 'keyword']);
+    const queryFilters = {};
+    for (const [k, v] of Object.entries(req.query)) {
+      if (!EXCLUDED.has(k)) queryFilters[k] = v;
     }
-    // Build query
-    const documentsCounts = await Model.countDocuments();
-    const apiFeatures = new ApiFeatures(Model.find(filter), req.query)
-      .paginate(documentsCounts)
-      .filter()
-      .search(modelName)
-      .limitFields()
-      .sort();
+    const filters = { ...queryFilters, ...(req.filterObj || {}) };
 
-    // Execute query
-    const { mongooseQuery, paginationResult } = apiFeatures;
-    const documents = await mongooseQuery;
+    const documentsCount = await Model.count(filters, keyword);
+    const data = await Model.findAll({ filters, keyword, sort, page, limit });
 
-    res
-      .status(200)
-      .json({ results: documents.length, paginationResult, data: documents });
+    const endIndex = page * limit;
+    const pagination = {
+      currentPage: page,
+      limit,
+      numberOfPages: Math.max(Math.ceil(documentsCount / limit), documentsCount > 0 ? 1 : 0),
+    };
+    if (endIndex < documentsCount) pagination.next = page + 1;
+    if (page > 1) pagination.prev = page - 1;
+
+    res.status(200).json({ results: data.length, paginationResult: pagination, data });
   });

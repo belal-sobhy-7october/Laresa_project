@@ -1,20 +1,13 @@
-const mongoose = require('mongoose');
+const { connect, checkConnection } = require('../db/pool');
 
-const dbConnection = () => {
-  const uri = (process.env.DB_URI || '').trim();
-  if (!uri) {
-    console.error('Database Error: DB_URI is missing in config.env');
-    process.exit(1);
-  }
-  mongoose
-    .connect(uri)
-    .then((conn) => {
-      console.log(`Database Connected: ${conn.connection.host}`);
-    })
-    .catch((err) => {
-      console.error(`Database Error: ${err.message}`);
-      process.exit(1);
-    });
+/**
+ * Initialize the PostgreSQL connection pool.
+ * Works locally and with Supabase (SSL is auto-enabled for remote hosts).
+ * Schema is applied separately with `npm run migrate`.
+ */
+const dbConnection = async () => {
+  connect();
+  await checkConnection();
 };
 
 module.exports = dbConnection;

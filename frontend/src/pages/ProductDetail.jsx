@@ -61,7 +61,8 @@ export default function ProductDetail() {
     }
     setAdding(true);
     try {
-      for (let i = 0; i < quantity; i++) await addToCart(product._id, color);
+      // Single request — the API accepts quantity (no N sequential calls)
+      await addToCart(product._id, color, quantity);
       fetchCart();
       toast.show(t('common.addToCartSuccess'));
       navigate('/cart');
@@ -224,12 +225,12 @@ export default function ProductDetail() {
                 <div className="flex items-center gap-2 mb-1">
                   <div className="flex text-laresa-warm" aria-hidden>
                     {[1, 2, 3, 4, 5].map((i) => (
-                      <Star key={i} className={`w-4 h-4 ${i <= r.rating ? 'fill-current' : ''}`} />
+                      <Star key={i} className={`w-4 h-4 ${i <= r.ratings ? 'fill-current' : ''}`} />
                     ))}
                   </div>
                   <span className="text-sm text-laresa-cocoa/70">{r.user?.name}</span>
                 </div>
-                {r.comment && <p className="text-laresa-cocoa/90 text-sm">{r.comment}</p>}
+                {r.title && <p className="text-laresa-cocoa/90 text-sm">{r.title}</p>}
               </li>
             ))}
           </ul>

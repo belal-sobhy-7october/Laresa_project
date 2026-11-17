@@ -3,7 +3,7 @@ const { check, body } = require('express-validator');
 const validatorMiddleware = require('../../middlewares/validatorMiddleware');
 
 exports.getSubCategoryValidator = [
-  check('id').isMongoId().withMessage('Invalid Subcategory id format'),
+  check('id').isUUID().withMessage('Invalid Subcategory id format'),
   validatorMiddleware,
 ];
 
@@ -23,13 +23,13 @@ exports.createSubCategoryValidator = [
   check('category')
     .notEmpty()
     .withMessage('subCategory must be belong to category')
-    .isMongoId()
+    .isUUID()
     .withMessage('Invalid Category id format'),
   validatorMiddleware,
 ];
 
 exports.updateSubCategoryValidator = [
-  check('id').isMongoId().withMessage('Invalid Subcategory id format'),
+  check('id').isUUID().withMessage('Invalid Subcategory id format'),
   body('name')
     .optional()
     .isLength({ max: 64 })
@@ -42,6 +42,6 @@ exports.updateSubCategoryValidator = [
 ];
 
 exports.deleteSubCategoryValidator = [
-  check('id').isMongoId().withMessage('Invalid SubCategory id format'),
+  check('id').isUUID().withMessage('Invalid SubCategory id format'),
   validatorMiddleware,
 ];

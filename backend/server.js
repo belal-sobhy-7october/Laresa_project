@@ -10,7 +10,8 @@ const rateLimit = require('express-rate-limit');
 const hpp = require('hpp');
 
 dotenv.config({ path: 'config.env' });
-// تجنّب كسر الاتصال بقاعدة البيانات إذا وُضعت مسافة بعد = في DB_URI
+// تجنّب كسر الاتصال بقاعدة البيانات إذا وُضعت مسافة بعد = في DATABASE_URL
+if (process.env.DATABASE_URL) process.env.DATABASE_URL = process.env.DATABASE_URL.trim();
 if (process.env.DB_URI) process.env.DB_URI = process.env.DB_URI.trim();
 const ApiError = require('./utils/apiError');
 const globalError = require('./middlewares/errorMiddleware');
@@ -19,7 +20,7 @@ const dbConnection = require('./config/database');
 const mountRoutes = require('./routes');
 const { webhookCheckout } = require('./services/orderService');
 
-// Connect with db
+// Connect with db (PostgreSQL / Supabase)
 dbConnection();
 
 // express app
@@ -51,10 +52,10 @@ if (process.env.NODE_ENV === 'development') {
   console.log(`mode: ${process.env.NODE_ENV}`);
 }
 
-// Limit each IP to 100 requests per window (15 minutes)
+// Limit each IP (env-tunable; sane default for a real storefront)
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 100,
+  max: Number(process.env.RATE_LIMIT_MAX) || 300,
   message: { status: 'fail', message: 'Too many requests from this IP, please try again later.' },
   standardHeaders: true,
   legacyHeaders: false,

@@ -1,52 +1,48 @@
 {
   "name": "laresa-api",
-  "version": "1.0.0",
-  "description": "Laresa - متجر أدوات الحلواني وخامات الحلويات ومنتجات سورية ومكسرات وعروض رمضان",
+  "version": "2.0.0",
+  "description": "Laresa - متجر أدوات الحلواني وخامات الحلويات ومنتجات سورية ومكسرات وعروض رمضان (PostgreSQL/Supabase)",
   "main": "server.js",
   "scripts": {
     "start:dev": "nodemon server.js",
-    "start": "NODE_ENV=production node server.js",
+    "start": "cross-env NODE_ENV=production node server.js",
+    "migrate": "node db/migrate.js",
     "seed:laresa": "node utils/dummyData/laresaSeeder.js",
+    "seed:products": "node utils/dummyData/seedProducts.js",
     "seed:admin": "node utils/dummyData/seedAdmin.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "colors": "^1.4.0",
-    "compression": "^1.7.4",
+    "bcryptjs": "^3.0.2",
+    "compression": "^1.8.1",
     "cors": "^2.8.5",
-    "dotenv": "^10.0.0",
-    "express": "^4.17.1",
+    "cross-env": "^10.0.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
     "express-async-handler": "^1.2.0",
-    "express-rate-limit": "^6.3.0",
-    "express-validator": "^6.14.0",
+    "express-rate-limit": "^8.1.0",
+    "express-validator": "^7.2.1",
     "helmet": "^8.1.0",
     "hpp": "^0.2.3",
-    "jsonwebtoken": "^8.5.1",
-    "mongoose": "^6.0.13",
+    "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
-    "multer": "^1.4.4",
-    "nodemailer": "^6.7.2",
-    "sharp": "^0.29.3",
-    "slugify": "^1.6.3",
-    "stripe": "^8.212.0",
-    "uuid": "^8.3.2"
+    "multer": "^2.0.2",
+    "nodemailer": "^7.0.10",
+    "pg": "^8.16.3",
+    "sharp": "^0.34.4",
+    "slugify": "^1.6.6",
+    "stripe": "^19.2.1",
+    "uuid": "^13.0.0"
   },
   "devDependencies": {
-    "eslint": "^8.5.0",
-    "eslint-config-airbnb": "^19.0.4",
-    "eslint-config-prettier": "^8.3.0",
-    "eslint-plugin-import": "^2.25.3",
-    "eslint-plugin-jsx-a11y": "^6.5.1",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-prettier": "^4.0.0",
-    "eslint-plugin-react": "^7.28.0",
-    "nodemon": "^2.0.15",
-    "prettier": "^2.5.1"
+    "nodemon": "^3.1.10"
   },
   "engines": {
-    "node": "^16.13.0"
+    "node": ">=18"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true
   }
 }

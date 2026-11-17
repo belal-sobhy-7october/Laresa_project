@@ -17,11 +17,11 @@ router.use(authService.protect);
 
 router.get(
   '/checkout-session/:cartId',
-  authService.allowedTo('user'),
+  authService.allowedTo('user', 'admin', 'manager'),
   checkoutSession
 );
 
-router.route('/:cartId').post(authService.allowedTo('user'), createCashOrder);
+router.route('/:cartId').post(authService.allowedTo('user', 'admin', 'manager'), createCashOrder);
 router.get(
   '/',
   authService.allowedTo('user', 'admin', 'manager'),

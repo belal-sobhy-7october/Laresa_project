@@ -94,7 +94,7 @@ export default function Cart() {
                     type="button"
                     onClick={() => updateQuantity(item._id, Math.max(1, (item.quantity || 1) - 1))}
                     className={btnIcon}
-                    aria-label={t('cart.remove')}
+                    aria-label={t('cart.decrease')}
                   >
                     <Minus className="w-4 h-4" />
                   </button>
@@ -103,6 +103,7 @@ export default function Cart() {
                     type="button"
                     onClick={() => updateQuantity(item._id, (item.quantity || 1) + 1)}
                     className={btnIcon}
+                    aria-label={t('cart.increase')}
                   >
                     <Plus className="w-4 h-4" />
                   </button>

@@ -1,23 +1,51 @@
-const mongoose = require('mongoose');
+const { query } = require('../db/pool');
+const { createCrud } = require('../db/crud');
+const { mapCoupon } = require('../db/serializers');
 
-const couponSchema = new mongoose.Schema(
-  {
-    name: {
-      type: String,
-      trim: true,
-      required: [true, 'Coupon name required'],
-      unique: true,
-    },
-    expire: {
-      type: Date,
-      required: [true, 'Coupon expire time required'],
-    },
-    discount: {
-      type: Number,
-      required: [true, 'Coupon discount value required'],
-    },
+/** Coupon model — PostgreSQL. */
+const crud = createCrud({
+  table: 'coupons',
+  columns: {
+    name: 'name',
+    expire: 'expire',
+    discount: 'discount',
   },
-  { timestamps: true }
-);
+  searchColumns: ['name'],
+  sortColumns: ['name', 'createdAt'],
+});
 
-module.exports = mongoose.model('Coupon', couponSchema);
+const Coupon = {
+  count: crud.count.bind(crud),
+
+  async findAll(opts) {
+    const rows = await crud.findAll.call(crud, opts);
+    return rows.map(mapCoupon);
+  },
+
+  async findById(id) {
+    return mapCoupon(await crud.findById.call(crud, id));
+  },
+
+  async create(data) {
+    return mapCoupon(await crud.create.call(crud, data));
+  },
+
+  async updateById(id, data) {
+    return mapCoupon(await crud.updateById.call(crud, id, data));
+  },
+
+  async deleteById(id) {
+    return crud.deleteById.call(crud, id);
+  },
+
+  /** Valid (non-expired) coupon by exact name. */
+  async findValidByName(name) {
+    const { rows } = await query(
+      `SELECT * FROM coupons WHERE name = $1 AND expire > NOW()`,
+      [name]
+    );
+    return rows[0] ? mapCoupon(rows[0]) : null;
+  },
+};
+
+module.exports = Coupon;

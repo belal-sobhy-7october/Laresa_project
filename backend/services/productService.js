@@ -18,7 +18,6 @@ exports.uploadProductImages = uploadMixOfImages([
 ]);
 
 exports.resizeProductImages = asyncHandler(async (req, res, next) => {
-  // console.log(req.files);
   //1- Image processing for imageCover (optional)
   if (req.files && req.files.imageCover) {
     const imageCoverFileName = `product-${uuidv4()}-${Date.now()}-cover.jpeg`;
@@ -60,18 +59,19 @@ exports.getProducts = factory.getAll(Product, 'Products');
 // @desc    Get specific product by id
 // @route   GET /api/v1/products/:id
 // @access  Public
-exports.getProduct = factory.getOne(Product, 'reviews');
+exports.getProduct = factory.getOne(Product);
 
 // @desc    Create product
 // @route   POST  /api/v1/products
-// @access  Private
+// @access  Private/Admin-Manager
 exports.createProduct = factory.createOne(Product);
+
 // @desc    Update specific product
 // @route   PUT /api/v1/products/:id
-// @access  Private
+// @access  Private/Admin-Manager
 exports.updateProduct = factory.updateOne(Product);
 
 // @desc    Delete specific product
 // @route   DELETE /api/v1/products/:id
-// @access  Private
+// @access  Private/Admin
 exports.deleteProduct = factory.deleteOne(Product);

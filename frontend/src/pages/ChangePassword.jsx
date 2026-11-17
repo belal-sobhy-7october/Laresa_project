@@ -18,7 +18,16 @@ function ChangePasswordContent() {
     }
     setLoading(true);
     try {
-      await endpoints.users.changePassword({ password: newPassword });
+      // Backend requires currentPassword to verify identity, and returns a
+      // NEW token (old one is revoked) — persist it to stay logged in.
+      const { data } = await endpoints.users.changePassword({ currentPassword, password: newPassword });
+      if (data?.token) {
+        localStorage.setItem('laresa_token', data.token);
+        window.dispatchEvent(new Event('laresa-auth-changed'));
+      }
+      if (data?.data) {
+        localStorage.setItem('laresa_user', JSON.stringify(data.data));
+      }
       setMessage('تم تغيير كلمة المرور');
       setCurrentPassword('');
       setNewPassword('');

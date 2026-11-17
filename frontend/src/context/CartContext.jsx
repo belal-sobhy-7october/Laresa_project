@@ -6,10 +6,13 @@ const CartContext = createContext(null);
 export function CartProvider({ children }) {
   const [cart, setCart] = useState(null);
   const [loading, setLoading] = useState(false);
-  const token = !!localStorage.getItem('laresa_token');
+
+  // Read the token lazily (never cache it in a closure) so login/logout
+  // are always reflected on the next call.
+  const hasToken = () => !!localStorage.getItem('laresa_token');
 
   const fetchCart = useCallback(async () => {
-    if (!token) {
+    if (!hasToken()) {
       setCart(null);
       return;
     }
@@ -18,19 +21,26 @@ export function CartProvider({ children }) {
       const { data } = await endpoints.cart.get();
       setCart(data.data);
     } catch (err) {
-      if (err.response?.status === 404) setCart(null);
-      else setCart(null);
+      setCart(null);
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, []);
 
   useEffect(() => {
     fetchCart();
+    // Re-fetch when auth state changes (login/logout in this tab or others)
+    const onAuthChange = () => fetchCart();
+    window.addEventListener('laresa-auth-changed', onAuthChange);
+    window.addEventListener('storage', onAuthChange);
+    return () => {
+      window.removeEventListener('laresa-auth-changed', onAuthChange);
+      window.removeEventListener('storage', onAuthChange);
+    };
   }, [fetchCart]);
 
-  const addToCart = async (productId, color = '') => {
-    const { data } = await endpoints.cart.add({ productId, color });
+  const addToCart = async (productId, color = '', quantity = 1) => {
+    const { data } = await endpoints.cart.add({ productId, color, quantity });
     setCart(data.data);
     return data;
   };

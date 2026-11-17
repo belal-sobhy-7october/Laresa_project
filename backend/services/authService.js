@@ -2,50 +2,63 @@ const crypto = require('crypto');
 
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
+const slugify = require('slugify');
 
 const asyncHandler = require('express-async-handler');
 const ApiError = require('../utils/apiError');
 const sendEmail = require('../utils/sendEmail');
 const createToken = require('../utils/createToken');
-
 const User = require('../models/userModel');
 
 // @desc    Signup
-// @route   GET /api/v1/auth/signup
+// @route   POST /api/v1/auth/signup
 // @access  Public
 exports.signup = asyncHandler(async (req, res, next) => {
-  // 1- Create user
-  const user = await User.create({
-    name: req.body.name,
-    email: req.body.email,
-    password: req.body.password,
-  });
+  // 1- Check email is not taken (friendly error instead of raw DB error)
+  const existing = await User.findByEmail(req.body.email);
+  if (existing) {
+    return next(new ApiError('This email is already registered', 400));
+  }
 
-  // 2- Generate token
+  // 2- Create user (password hashed explicitly)
+  const hashed = await bcrypt.hash(req.body.password, 12);
+  const user = await User.create(
+    { name: req.body.name, email: req.body.email, slug: slugify(req.body.name) },
+    hashed
+  );
+
+  // 3- Generate token
   const token = createToken(user._id);
 
   res.status(201).json({ data: user, token });
 });
 
 // @desc    Login
-// @route   GET /api/v1/auth/login
+// @route   POST /api/v1/auth/login
 // @access  Public
 exports.login = asyncHandler(async (req, res, next) => {
-  // 1) check if password and email in the body (validation)
-  // 2) check if user exist & check if password is correct
-  const user = await User.findOne({ email: req.body.email });
+  // 1) check if user exist & check if password is correct
+  const user = await User.findByEmail(req.body.email);
+  const storedHash = user ? user.password : DUMMY_HASH;
 
-  if (!user || !(await bcrypt.compare(req.body.password, user.password))) {
+  const passwordOk = await bcrypt.compare(req.body.password, storedHash);
+
+  if (!user || !passwordOk) {
+    // Same message + similar timing whether email or password was wrong
     return next(new ApiError('Incorrect email or password', 401));
   }
-  // 3) generate token
-  const token = createToken(user._id);
 
-  // Delete password from response
-  delete user._doc.password;
-  // 4) send response to client side
-  res.status(200).json({ data: user, token });
+  // 2) generate token
+  const token = createToken(user.id);
+
+  // 3) send response to client side (never include password hash)
+  const { password, ...safeUser } = user;
+  res.status(200).json({ data: safeUser, token });
 });
+
+// Constant-time-ish dummy hash so login timing doesn't reveal
+// whether an email exists when the user is not found.
+const DUMMY_HASH = '$2a$12$C6UzMDM.H6dfI/f/IKcEeO7ZBpFqZN2ACbB2CwJ0uXjOC1cPFUNJe';
 
 // @desc   make sure the user is logged in
 exports.protect = asyncHandler(async (req, res, next) => {
@@ -80,10 +93,15 @@ exports.protect = asyncHandler(async (req, res, next) => {
     );
   }
 
-  // 4) Check if user change his password after token created
+  // 4) Check if user deactivated his account
+  if (!currentUser.active) {
+    return next(new ApiError('This account has been deactivated', 401));
+  }
+
+  // 5) Check if user change his password after token created
   if (currentUser.passwordChangedAt) {
     const passChangedTimestamp = parseInt(
-      currentUser.passwordChangedAt.getTime() / 1000,
+      new Date(currentUser.passwordChangedAt).getTime() / 1000,
       10
     );
     // Password changed after token created (Error)
@@ -105,8 +123,6 @@ exports.protect = asyncHandler(async (req, res, next) => {
 // ["admin", "manager"]
 exports.allowedTo = (...roles) =>
   asyncHandler(async (req, res, next) => {
-    // 1) access roles
-    // 2) access registered user (req.user.role)
     if (!roles.includes(req.user.role)) {
       return next(
         new ApiError('You are not allowed to access this route', 403)
@@ -120,7 +136,7 @@ exports.allowedTo = (...roles) =>
 // @access  Public
 exports.forgotPassword = asyncHandler(async (req, res, next) => {
   // 1) Get user by email
-  const user = await User.findOne({ email: req.body.email });
+  const user = await User.findByEmail(req.body.email);
   if (!user) {
     return next(
       new ApiError(`There is no user with that email ${req.body.email}`, 404)
@@ -133,16 +149,15 @@ exports.forgotPassword = asyncHandler(async (req, res, next) => {
     .update(resetCode)
     .digest('hex');
 
-  // Save hashed password reset code into db
-  user.passwordResetCode = hashedResetCode;
-  // Add expiration time for password reset code (10 min)
-  user.passwordResetExpires = Date.now() + 10 * 60 * 1000;
-  user.passwordResetVerified = false;
-
-  await user.save();
+  // Save hashed password reset code into db (expires in 10 min)
+  await User.rawUpdate(user.id, {
+    password_reset_code: hashedResetCode,
+    password_reset_expires: new Date(Date.now() + 10 * 60 * 1000),
+    password_reset_verified: false,
+  });
 
   // 3) Send the reset code via email
-  const message = `Hi ${user.name},\n We received a request to reset the password on your E-shop Account. \n ${resetCode} \n Enter this code to complete the reset. \n Thanks for helping us keep your account secure.\n The E-shop Team`;
+  const message = `Hi ${user.name},\n We received a request to reset the password on your Laresa Account. \n ${resetCode} \n Enter this code to complete the reset. \n Thanks for helping us keep your account secure.\n The Laresa Team`;
   try {
     await sendEmail({
       email: user.email,
@@ -150,11 +165,11 @@ exports.forgotPassword = asyncHandler(async (req, res, next) => {
       message,
     });
   } catch (err) {
-    user.passwordResetCode = undefined;
-    user.passwordResetExpires = undefined;
-    user.passwordResetVerified = undefined;
-
-    await user.save();
+    await User.rawUpdate(user.id, {
+      password_reset_code: null,
+      password_reset_expires: null,
+      password_reset_verified: false,
+    });
     return next(new ApiError('There is an error in sending email', 500));
   }
 
@@ -173,17 +188,19 @@ exports.verifyPassResetCode = asyncHandler(async (req, res, next) => {
     .update(req.body.resetCode)
     .digest('hex');
 
-  const user = await User.findOne({
-    passwordResetCode: hashedResetCode,
-    passwordResetExpires: { $gt: Date.now() },
-  });
+  const { query } = require('../db/pool');
+  const { rows } = await query(
+    `SELECT * FROM users
+     WHERE password_reset_code = $1 AND password_reset_expires > NOW()`,
+    [hashedResetCode]
+  );
+  const user = rows[0];
   if (!user) {
-    return next(new ApiError('Reset code invalid or expired'));
+    return next(new ApiError('Reset code invalid or expired', 400));
   }
 
   // 2) Reset code valid
-  user.passwordResetVerified = true;
-  await user.save();
+  await User.rawUpdate(user.id, { password_reset_verified: true });
 
   res.status(200).json({
     status: 'Success',
@@ -191,11 +208,11 @@ exports.verifyPassResetCode = asyncHandler(async (req, res, next) => {
 });
 
 // @desc    Reset password
-// @route   POST /api/v1/auth/resetPassword
+// @route   PUT /api/v1/auth/resetPassword
 // @access  Public
 exports.resetPassword = asyncHandler(async (req, res, next) => {
   // 1) Get user based on email
-  const user = await User.findOne({ email: req.body.email });
+  const user = await User.findByEmail(req.body.email);
   if (!user) {
     return next(
       new ApiError(`There is no user with email ${req.body.email}`, 404)
@@ -203,18 +220,20 @@ exports.resetPassword = asyncHandler(async (req, res, next) => {
   }
 
   // 2) Check if reset code verified
-  if (!user.passwordResetVerified) {
+  if (!user.password_reset_verified) {
     return next(new ApiError('Reset code not verified', 400));
   }
 
-  user.password = req.body.newPassword;
-  user.passwordResetCode = undefined;
-  user.passwordResetExpires = undefined;
-  user.passwordResetVerified = undefined;
-
-  await user.save();
+  const hashed = await bcrypt.hash(req.body.newPassword, 12);
+  await User.rawUpdate(user.id, {
+    password: hashed,
+    password_changed_at: new Date(),
+    password_reset_code: null,
+    password_reset_expires: null,
+    password_reset_verified: false,
+  });
 
   // 3) if everything is ok, generate token
-  const token = createToken(user._id);
+  const token = createToken(user.id);
   res.status(200).json({ token });
 });

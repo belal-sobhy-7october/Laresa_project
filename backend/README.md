@@ -33,19 +33,43 @@
 
 ## التشغيل
 
+قاعدة البيانات **PostgreSQL** (متوافق مع Supabase — نفس الكود يعمل على الاثنين).
+
 ```bash
 # تثبيت الحزم
 npm install
 
-# نسخ ملف البيئة (أنشئ config.env من config.env.example)
-# ضع DB_URI و JWT_SECRET وغيرها
+# 1) أنشئ config.env من config.env.example
+#    وضبط DATABASE_URL مثل:
+#    محلي:  postgresql://postgres:pass@localhost:5432/laresa
+#    Supabase: postgresql://postgres.[project-ref]:pass@aws-0-[region].pooler.supabase.com:6543/postgres
+#    (الاتصال السحابي يستخدم SSL تلقائياً)
 
-# تشغيل السيرفر (تطوير)
+# 2) إنشاء الـ schema (idempotent — آمن لإعادة التشغيل)
+npm run migrate
+
+# 3) زرع البيانات بالترتيب:
+npm run seed:laresa    # التصنيفات + التصنيفات الفرعية
+npm run seed:products  # المنتجات (يتطلب seed:laresa أولاً)
+npm run seed:admin     # حساب الأدمن (admin@laresa.com / Admin@123)
+
+# 4) تشغيل السيرفر (تطوير)
 npm run start:dev
-
-# زرع تصنيفات لاريسا في قاعدة البيانات
-npm run seed:laresa
 ```
+
+### الاختبارات
+
+```bash
+# السيرفر يجب أن يعمل على :8000 ثم:
+node tests/smokeTest.js   # 114 اختبار: CRUD، مصادقة، صلاحيات، SQLi، سلة/طلبات/تقييمات، أداء
+```
+
+### ملاحظات تقنية
+
+- **الهوية**: كل الجداول تستخدم `UUID` بدلاً من ObjectId، والاستجابات ترجع `_id` للتوافق مع الفرونت اند.
+- **المعاملات (Transactions)**: إنشاء الطلب عملية واحدة ذرّية (قفل السلة → فحص المخزون → إنشاء الطلب → خصم المخزون → مسح السلة).
+- **التقييمات**: إعادة حساب متوسط تقييم المنتج تتم عبر Postgres Trigger (`sync_product_ratings`).
+- **الأمان**: كل الاستعلامات parameterized، فلترة الأعمدة whitelisted، rate limit قابل للضبط عبر `RATE_LIMIT_MAX`.
 
 ## الـ API
 

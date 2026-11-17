@@ -19,13 +19,12 @@ exports.signupValidator = [
     .withMessage('Email required')
     .isEmail()
     .withMessage('Invalid email address')
-    .custom((val) =>
-      User.findOne({ email: val }).then((user) => {
-        if (user) {
-          return Promise.reject(new Error('E-mail already in user'));
-        }
-      })
-    ),
+    .custom(async (val) => {
+      const user = await User.findByEmail(val);
+      if (user) {
+        return Promise.reject(new Error('E-mail already in user'));
+      }
+    }),
 
   check('password')
     .notEmpty()
@@ -59,5 +58,45 @@ exports.loginValidator = [
     .isLength({ min: 6 })
     .withMessage('Password must be at least 6 characters'),
 
+  validatorMiddleware,
+];
+
+exports.forgotPasswordValidator = [
+  check('email')
+    .notEmpty()
+    .withMessage('Email required')
+    .isEmail()
+    .withMessage('Invalid email address'),
+  validatorMiddleware,
+];
+
+exports.verifyResetCodeValidator = [
+  check('resetCode')
+    .notEmpty()
+    .withMessage('Reset code required')
+    .isLength({ min: 6, max: 6 })
+    .withMessage('Reset code must be 6 digits')
+    .isNumeric()
+    .withMessage('Reset code must be 6 digits'),
+  validatorMiddleware,
+];
+
+exports.resetPasswordValidator = [
+  check('email')
+    .notEmpty()
+    .withMessage('Email required')
+    .isEmail()
+    .withMessage('Invalid email address'),
+  check('newPassword')
+    .notEmpty()
+    .withMessage('New password required')
+    .isLength({ min: 6 })
+    .withMessage('Password must be at least 6 characters')
+    .custom((password, { req }) => {
+      if (password !== req.body.passwordConfirm) {
+        throw new Error('Password Confirmation incorrect');
+      }
+      return true;
+    }),
   validatorMiddleware,
 ];

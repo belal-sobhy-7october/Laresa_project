@@ -78,6 +78,8 @@ export const translations = {
       loginRequired: 'يجب تسجيل الدخول لعرض السلة.',
       login: 'تسجيل الدخول',
       remove: 'إزالة',
+      decrease: 'تقليل الكمية',
+      increase: 'زيادة الكمية',
     },
     checkout: {
       title: 'إتمام الطلب',
@@ -251,6 +253,8 @@ export const translations = {
       loginRequired: 'Please log in to view your cart.',
       login: 'Log in',
       remove: 'Remove',
+      decrease: 'Decrease quantity',
+      increase: 'Increase quantity',
     },
     checkout: {
       title: 'Checkout',

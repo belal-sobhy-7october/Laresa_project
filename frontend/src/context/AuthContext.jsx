@@ -12,16 +12,26 @@ export function AuthProvider({ children }) {
     if (saved) {
       try {
         setUser(JSON.parse(saved));
-      } catch (_) {}
+      } catch (_) {
+        setUser(null);
+      }
+    } else {
+      // Storage was wiped (e.g. 401 interceptor) — clear in-memory user too
+      setUser(null);
     }
     setLoading(false);
   };
 
   useEffect(() => {
     loadUser();
-    const onStorage = () => loadUser();
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    // 'storage' fires in other tabs; 'laresa-auth-changed' fires in this tab
+    const onAuthChange = () => loadUser();
+    window.addEventListener('storage', onAuthChange);
+    window.addEventListener('laresa-auth-changed', onAuthChange);
+    return () => {
+      window.removeEventListener('storage', onAuthChange);
+      window.removeEventListener('laresa-auth-changed', onAuthChange);
+    };
   }, []);
 
   const login = async (email, password) => {
@@ -29,6 +39,7 @@ export function AuthProvider({ children }) {
     localStorage.setItem('laresa_token', data.token);
     localStorage.setItem('laresa_user', JSON.stringify(data.data));
     setUser(data.data);
+    window.dispatchEvent(new Event('laresa-auth-changed'));
     return data;
   };
 
@@ -37,6 +48,7 @@ export function AuthProvider({ children }) {
     localStorage.setItem('laresa_token', data.token);
     localStorage.setItem('laresa_user', JSON.stringify(data.data));
     setUser(data.data);
+    window.dispatchEvent(new Event('laresa-auth-changed'));
     return data;
   };
 
@@ -44,6 +56,7 @@ export function AuthProvider({ children }) {
     localStorage.removeItem('laresa_token');
     localStorage.removeItem('laresa_user');
     setUser(null);
+    window.dispatchEvent(new Event('laresa-auth-changed'));
   };
 
   const refreshUser = async () => {

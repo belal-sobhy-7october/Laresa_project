@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback, useRef } from 'react';
 
 const ToastContext = createContext(null);
 
@@ -24,12 +24,14 @@ function playSubtleSound() {
 
 export function ToastProvider({ children }) {
   const [toast, setToast] = useState(null);
+  const timerRef = useRef(null);
 
   const show = useCallback((message, type = 'success') => {
     setToast({ message, type });
     playSubtleSound();
-    const t = setTimeout(() => setToast(null), 3200);
-    return () => clearTimeout(t);
+    // Clear the previous timer so a new toast isn't killed early
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setToast(null), 3200);
   }, []);
 
   return (

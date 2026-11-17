@@ -10,6 +10,8 @@ export default function AdminCategories() {
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+  const [editForm, setEditForm] = useState({ name: '', nameAr: '' });
 
   const load = () => {
     setLoading(true);
@@ -23,7 +25,7 @@ export default function AdminCategories() {
 
   const getErrorMessage = (err) => {
     if (!err.response) {
-      return 'تحقق من الاتصال بالسيرفر (شغّل الباك اند على البورت 5000) أو حاول لاحقاً.';
+      return 'تحقق من الاتصال بالسيرفر (شغّل الباك اند على البورت 8000) أو حاول لاحقاً.';
     }
     const data = err.response.data;
     if (data?.errors?.length) {
@@ -55,6 +57,30 @@ export default function AdminCategories() {
       setShowForm(false);
       load();
       setMessage('تمت الإضافة بنجاح');
+      setTimeout(() => setMessage(''), 4000);
+    } catch (err) {
+      setIsError(true);
+      setMessage(getErrorMessage(err));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const startEdit = (c) => {
+    setEditingId(c._id);
+    setEditForm({ name: c.name || '', nameAr: c.nameAr || '' });
+    setMessage('');
+  };
+
+  const handleUpdate = async (id) => {
+    setMessage('');
+    setIsError(false);
+    setSubmitting(true);
+    try {
+      await endpoints.categories.update(id, editForm);
+      setEditingId(null);
+      load();
+      setMessage('تم التحديث بنجاح');
       setTimeout(() => setMessage(''), 4000);
     } catch (err) {
       setIsError(true);
@@ -139,17 +165,58 @@ export default function AdminCategories() {
             </tr>
           </thead>
           <tbody>
-            {categories.map((c) => (
-              <tr key={c._id} className="border-t border-laresa-sand">
-                <td className="p-3">{c.name}</td>
-                <td className="p-3">{c.nameAr || '—'}</td>
-                <td className="p-3">
-                  <button type="button" onClick={() => handleDelete(c._id)} className="text-red-600 text-sm hover:underline">
-                    حذف
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {categories.map((c) =>
+              editingId === c._id ? (
+                <tr key={c._id} className="border-t border-laresa-sand bg-laresa-sand/10">
+                  <td className="p-3">
+                    <input
+                      value={editForm.name}
+                      onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
+                      required
+                      minLength={3}
+                      className="w-full rounded-lg border border-laresa-sand px-2 py-1.5"
+                    />
+                  </td>
+                  <td className="p-3">
+                    <input
+                      value={editForm.nameAr}
+                      onChange={(e) => setEditForm((f) => ({ ...f, nameAr: e.target.value }))}
+                      className="w-full rounded-lg border border-laresa-sand px-2 py-1.5"
+                    />
+                  </td>
+                  <td className="p-3">
+                    <div className="flex gap-3">
+                      <button
+                        type="button"
+                        disabled={submitting}
+                        onClick={() => handleUpdate(c._id)}
+                        className="text-green-700 text-sm hover:underline disabled:opacity-50"
+                      >
+                        {submitting ? 'جاري الحفظ...' : 'حفظ'}
+                      </button>
+                      <button type="button" onClick={() => setEditingId(null)} className="text-laresa-cocoa/70 text-sm hover:underline">
+                        إلغاء
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ) : (
+                <tr key={c._id} className="border-t border-laresa-sand">
+                  <td className="p-3">{c.name}</td>
+                  <td className="p-3">{c.nameAr || '—'}</td>
+                  <td className="p-3">
+                    <div className="flex gap-3">
+                      <button type="button" onClick={() => startEdit(c)} className="text-laresa-brown text-sm hover:underline">
+                        تعديل
+                      </button>
+                      <button type="button" onClick={() => handleDelete(c._id)} className="text-red-600 text-sm hover:underline">
+                        حذف
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              )
+            )}
           </tbody>
         </table>
         {categories.length === 0 && <p className="p-6 text-laresa-cocoa/70">لا توجد تصنيفات. أضف تصنيفاً جديداً.</p>}

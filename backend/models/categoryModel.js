@@ -1,45 +1,45 @@
-const mongoose = require('mongoose');
-// 1- Create Schema
-const categorySchema = new mongoose.Schema(
-  {
-    name: {
-      type: String,
-      required: [true, 'Category required'],
-      unique: [true, 'Category must be unique'],
-      minlength: [3, 'Too short category name'],
-      maxlength: [64, 'Too long category name'],
-    },
-    nameAr: {
-      type: String,
-      maxlength: [64, 'Too long category name (Arabic)'],
-    },
-    // A and B => shopping.com/a-and-b
-    slug: {
-      type: String,
-      lowercase: true,
-    },
-    image: String,
+const { query } = require('../db/pool');
+const { createCrud, isUuid, assertId } = require('../db/crud');
+const { mapCategory } = require('../db/serializers');
+
+/**
+ * Category model — PostgreSQL.
+ */
+const crud = createCrud({
+  table: 'categories',
+  columns: {
+    name: 'name',
+    nameAr: 'name_ar',
+    slug: 'slug',
+    image: 'image',
   },
-  { timestamps: true }
-);
+  searchColumns: ['name', 'name_ar'],
+  sortColumns: ['name', 'nameAr', 'createdAt'],
+});
 
-const setImageURL = (doc) => {
-  if (doc.image) {
-    const imageUrl = `${process.env.BASE_URL}/categories/${doc.image}`;
-    doc.image = imageUrl;
-  }
+const Category = {
+  count: crud.count.bind(crud),
+
+  async findAll(opts) {
+    const rows = await crud.findAll.call(crud, opts);
+    return rows.map(mapCategory);
+  },
+
+  async findById(id) {
+    return mapCategory(await crud.findById.call(crud, id));
+  },
+
+  async create(data) {
+    return mapCategory(await crud.create.call(crud, data));
+  },
+
+  async updateById(id, data) {
+    return mapCategory(await crud.updateById.call(crud, id, data));
+  },
+
+  async deleteById(id) {
+    return crud.deleteById.call(crud, id);
+  },
 };
-// findOne, findAll and update
-categorySchema.post('init', (doc) => {
-  setImageURL(doc);
-});
 
-// create
-categorySchema.post('save', (doc) => {
-  setImageURL(doc);
-});
-
-// 2- Create model
-const CategoryModel = mongoose.model('Category', categorySchema);
-
-module.exports = CategoryModel;
+module.exports = Category;

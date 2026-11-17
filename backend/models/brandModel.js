@@ -1,37 +1,41 @@
-const mongoose = require('mongoose');
-// 1- Create Schema
-const brandSchema = new mongoose.Schema(
-  {
-    name: {
-      type: String,
-      required: [true, 'Brand required'],
-      unique: [true, 'Brand must be unique'],
-      minlength: [3, 'Too short Brand name'],
-      maxlength: [32, 'Too long Brand name'],
-    },
-    slug: {
-      type: String,
-      lowercase: true,
-    },
-    image: String,
+const { createCrud } = require('../db/crud');
+const { mapBrand } = require('../db/serializers');
+
+/** Brand model — PostgreSQL. */
+const crud = createCrud({
+  table: 'brands',
+  columns: {
+    name: 'name',
+    slug: 'slug',
+    image: 'image',
   },
-  { timestamps: true }
-);
+  searchColumns: ['name'],
+  sortColumns: ['name', 'createdAt'],
+});
 
-const setImageURL = (doc) => {
-  if (doc.image) {
-    const imageUrl = `${process.env.BASE_URL}/brands/${doc.image}`;
-    doc.image = imageUrl;
-  }
+const Brand = {
+  count: crud.count.bind(crud),
+
+  async findAll(opts) {
+    const rows = await crud.findAll.call(crud, opts);
+    return rows.map(mapBrand);
+  },
+
+  async findById(id) {
+    return mapBrand(await crud.findById.call(crud, id));
+  },
+
+  async create(data) {
+    return mapBrand(await crud.create.call(crud, data));
+  },
+
+  async updateById(id, data) {
+    return mapBrand(await crud.updateById.call(crud, id, data));
+  },
+
+  async deleteById(id) {
+    return crud.deleteById.call(crud, id);
+  },
 };
-// findOne, findAll and update
-brandSchema.post('init', (doc) => {
-  setImageURL(doc);
-});
 
-// create
-brandSchema.post('save', (doc) => {
-  setImageURL(doc);
-});
-// 2- Create model
-module.exports = mongoose.model('Brand', brandSchema);
+module.exports = Brand;

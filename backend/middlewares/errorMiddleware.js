@@ -20,19 +20,48 @@ const handleJwtInvalidSignature = () =>
 const handleJwtExpired = () =>
   new ApiError('Expired token, please login again..', 401);
 
-/** Mongoose duplicate key (e.g. category name already exists) */
+/** PostgreSQL unique violation (e.g. category name already exists) */
 const handleDuplicateKey = (err) => {
-  const field = err.keyValue ? Object.keys(err.keyValue).join(', ') : 'field';
+  let field = 'field';
+  if (err.detail) {
+    // e.g. Key (name)=(X) already exists.
+    const match = err.detail.match(/Key \(([^)]+)\)/);
+    if (match) field = match[1];
+  }
   return new ApiError(`Duplicate value for: ${field}. Use a different value.`, 400);
 };
 
+/** Invalid UUID passed as :id */
+const handleInvalidTextRepresentation = () =>
+  new ApiError('Invalid id format', 400);
+
+/** Foreign key violation */
+const handleForeignKeyViolation = () =>
+  new ApiError('Cannot perform this operation: related data exists', 400);
+
+/** Deadlock / serialization — retriable */
+const handleDeadlock = () =>
+  new ApiError('Request conflicted with another operation, please retry', 409);
+
 const globalError = (err, req, res, next) => {
   err.statusCode = err.statusCode || 500;
-  err.status = err.status || 'error';
+  err.status = err.status || (err.statusCode < 500 ? 'fail' : 'error');
 
-  if (err.code === 11000) err = handleDuplicateKey(err);
+  // PostgreSQL error codes
+  if (err.code === '23505') err = handleDuplicateKey(err);       // unique_violation
+  if (err.code === '23503') err = handleForeignKeyViolation();  // foreign_key_violation
+  if (err.code === '22P02') err = handleInvalidTextRepresentation(); // invalid uuid/text
+  if (err.code === '40P01' || err.code === '40001') err = handleDeadlock();
+
+  // JWT errors
   if (err.name === 'JsonWebTokenError') err = handleJwtInvalidSignature();
   if (err.name === 'TokenExpiredError') err = handleJwtExpired();
+
+  // Unexpected DB errors must not leak internals in production
+  if (err.statusCode >= 500 && process.env.NODE_ENV !== 'development') {
+    console.error(`Unexpected error: ${err.message}`);
+    err = new ApiError('Something went wrong, please try again later', 500);
+  }
 
   if (process.env.NODE_ENV === 'development') {
     sendErrorForDev(err, res);

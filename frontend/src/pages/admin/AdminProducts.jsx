@@ -19,6 +19,7 @@ export default function AdminProducts() {
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
+  const [editingId, setEditingId] = useState(null);
 
   const getErrorMessage = (err) => {
     const data = err.response?.data;
@@ -61,6 +62,22 @@ export default function AdminProducts() {
       .finally(() => setLoading(false));
   }, []);
 
+  const startEdit = (p) => {
+    setEditingId(p._id);
+    setShowForm(true);
+    setMessage('');
+    setIsError(false);
+    setForm({
+      title: p.title || '',
+      description: p.description || '',
+      price: p.price ?? '',
+      quantity: p.quantity ?? '',
+      category: p.category?._id || p.category || '',
+      imageCover: null, // keep the existing image unless a new file is chosen
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage('');
@@ -81,11 +98,17 @@ export default function AdminProducts() {
       if (form.imageCover && form.imageCover instanceof File) {
         fd.append('imageCover', form.imageCover);
       }
-      await endpoints.products.create(fd);
+      if (editingId) {
+        await endpoints.products.update(editingId, fd);
+        setMessage('تم تحديث المنتج بنجاح');
+      } else {
+        await endpoints.products.create(fd);
+        setMessage('تمت إضافة المنتج بنجاح');
+      }
+      setEditingId(null);
       setForm({ title: '', description: '', price: '', quantity: '', category: '', imageCover: null });
       setShowForm(false);
       loadProducts();
-      setMessage('تمت إضافة المنتج بنجاح');
       setTimeout(() => setMessage(''), 4000);
     } catch (err) {
       setIsError(true);
@@ -113,7 +136,7 @@ export default function AdminProducts() {
         <h1 className="font-display text-2xl font-semibold text-laresa-cocoa">المنتجات</h1>
         <button
           type="button"
-          onClick={() => setShowForm(!showForm)}
+          onClick={() => { setShowForm(!showForm); setEditingId(null); setForm({ title: '', description: '', price: '', quantity: '', category: '', imageCover: null }); }}
           className="px-4 py-2 rounded-xl bg-laresa-brown text-white text-sm hover:bg-laresa-cocoa"
         >
           {showForm ? 'إلغاء' : 'إضافة منتج'}
@@ -122,7 +145,7 @@ export default function AdminProducts() {
 
       {showForm && (
         <form onSubmit={handleSubmit} className="p-6 rounded-xl bg-white border border-laresa-sand shadow-card mb-6">
-          <h2 className="font-medium text-laresa-cocoa mb-4">منتج جديد</h2>
+          <h2 className="font-medium text-laresa-cocoa mb-4">{editingId ? 'تعديل منتج' : 'منتج جديد'}</h2>
           {categories.length === 0 && (
             <p className="mb-4 p-3 rounded-lg bg-amber-50 text-amber-800 text-sm">أضف تصنيفاً واحداً على الأقل من صفحة التصنيفات قبل إضافة منتج.</p>
           )}
@@ -235,6 +258,7 @@ export default function AdminProducts() {
                   <td className="p-3">{p.quantity}</td>
                   <td className="p-3">
                     <Link to={`/products/${p._id}`} className="text-laresa-brown text-sm hover:underline ml-2">عرض</Link>
+                    <button type="button" onClick={() => startEdit(p)} className="text-laresa-brown text-sm hover:underline ml-2">تعديل</button>
                     <button type="button" onClick={() => handleDelete(p._id)} className="text-red-600 text-sm hover:underline">حذف</button>
                   </td>
                 </tr>

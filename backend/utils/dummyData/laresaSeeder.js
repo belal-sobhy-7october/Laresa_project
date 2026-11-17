@@ -1,17 +1,11 @@
 /**
- * Laresa Store - Seed Categories & SubCategories
- * Run: npm run seed:laresa (from project root)
+ * Laresa Store — Seed Categories & SubCategories (PostgreSQL)
+ * Run: npm run migrate && npm run seed:laresa
  */
-require('colors');
-const dotenv = require('dotenv');
+require('dotenv').config({ path: 'config.env' });
 const slugify = require('slugify');
-const Category = require('../../models/categoryModel');
-const SubCategory = require('../../models/subCategoryModel');
-const dbConnection = require('../../config/database');
-
-dotenv.config({ path: '../../config.env' });
-
-dbConnection();
+const { getPool } = require('../../db/pool');
+const ApiError = require('../../utils/apiError');
 
 const laresaCategories = [
   {
@@ -94,34 +88,41 @@ const laresaCategories = [
 ];
 
 const seedLaresa = async () => {
+  const client = await getPool().connect();
   try {
-    await SubCategory.deleteMany({});
-    await Category.deleteMany({});
+    await client.query('BEGIN');
 
     for (const cat of laresaCategories) {
-      const { subcategories, ...categoryData } = cat;
-      const slug = slugify(categoryData.name, { lower: true });
-      const category = await Category.create({
-        name: categoryData.name,
-        nameAr: categoryData.nameAr,
-        slug,
-      });
+      const slug = slugify(cat.name, { lower: true });
 
-      for (const sub of subcategories) {
-        await SubCategory.create({
-          name: sub.name,
-          nameAr: sub.nameAr,
-          slug: slugify(sub.name, { lower: true }),
-          category: category._id,
-        });
+      // Upsert by lower(name) — safe to run repeatedly, never deletes products
+      const { rows } = await client.query(
+        `INSERT INTO categories (name, name_ar, slug) VALUES ($1, $2, $3)
+         ON CONFLICT (LOWER(name)) DO UPDATE SET name_ar = EXCLUDED.name_ar
+         RETURNING id`,
+        [cat.name, cat.nameAr, slug]
+      );
+      const categoryId = rows[0].id;
+
+      for (const sub of cat.subcategories) {
+        await client.query(
+          `INSERT INTO subcategories (name, name_ar, slug, category_id)
+           VALUES ($1, $2, $3, $4)
+           ON CONFLICT (category_id, LOWER(name)) DO UPDATE SET name_ar = EXCLUDED.name_ar`,
+          [sub.name, sub.nameAr, slugify(sub.name, { lower: true }), categoryId]
+        );
       }
     }
 
-    console.log('Laresa categories and subcategories seeded successfully.'.green.inverse);
-    process.exit(0);
+    await client.query('COMMIT');
+    console.log('Laresa categories and subcategories seeded successfully ✔');
   } catch (error) {
-    console.error('Seed failed:'.red.inverse, error.message);
-    process.exit(1);
+    await client.query('ROLLBACK').catch(() => {});
+    console.error('Seed failed:', error.message);
+    process.exitCode = 1;
+  } finally {
+    client.release();
+    await getPool().end();
   }
 };
 

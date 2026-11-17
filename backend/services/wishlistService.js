@@ -1,24 +1,23 @@
 const asyncHandler = require('express-async-handler');
-
-const User = require('../models/userModel');
+const { query } = require('../db/pool');
+const { mapProduct, attachProductRelations } = require('../db/serializers');
 
 // @desc    Add product to wishlist
 // @route   POST /api/v1/wishlist
 // @access  Protected/User
 exports.addProductToWishlist = asyncHandler(async (req, res, next) => {
-  // $addToSet => add productId to wishlist array if productId not exist
-  const user = await User.findByIdAndUpdate(
-    req.user._id,
-    {
-      $addToSet: { wishlist: req.body.productId },
-    },
-    { new: true }
+  // ON CONFLICT DO NOTHING = $addToSet semantics
+  const { rows } = await query(
+    `INSERT INTO wishlist (user_id, product_id) VALUES ($1, $2)
+     ON CONFLICT (user_id, product_id) DO NOTHING
+     RETURNING product_id`,
+    [req.user._id, req.body.productId]
   );
 
   res.status(200).json({
     status: 'success',
     message: 'Product added successfully to your wishlist.',
-    data: user.wishlist,
+    data: rows.map((r) => r.product_id),
   });
 });
 
@@ -26,31 +25,35 @@ exports.addProductToWishlist = asyncHandler(async (req, res, next) => {
 // @route   DELETE /api/v1/wishlist/:productId
 // @access  Protected/User
 exports.removeProductFromWishlist = asyncHandler(async (req, res, next) => {
-  // $pull => remove productId from wishlist array if productId exist
-  const user = await User.findByIdAndUpdate(
-    req.user._id,
-    {
-      $pull: { wishlist: req.params.productId },
-    },
-    { new: true }
+  const { rows } = await query(
+    `DELETE FROM wishlist WHERE user_id = $1 AND product_id = $2 RETURNING product_id`,
+    [req.user._id, req.params.productId]
   );
 
   res.status(200).json({
     status: 'success',
     message: 'Product removed successfully from your wishlist.',
-    data: user.wishlist,
+    data: rows.map((r) => r.product_id),
   });
 });
 
-// @desc    Get logged user wishlist
+// @desc    Get logged user wishlist (with full product data)
 // @route   GET /api/v1/wishlist
 // @access  Protected/User
 exports.getLoggedUserWishlist = asyncHandler(async (req, res, next) => {
-  const user = await User.findById(req.user._id).populate('wishlist');
+  const { rows } = await query(
+    `SELECT p.* FROM wishlist w
+     JOIN products p ON p.id = w.product_id
+     WHERE w.user_id = $1
+     ORDER BY w.created_at DESC`,
+    [req.user._id]
+  );
+
+  const products = await attachProductRelations(rows.map(mapProduct));
 
   res.status(200).json({
     status: 'success',
-    results: user.wishlist.length,
-    data: user.wishlist,
+    results: products.length,
+    data: products,
   });
 });

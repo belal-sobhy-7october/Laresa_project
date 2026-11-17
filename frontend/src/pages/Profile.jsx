@@ -7,12 +7,14 @@ import ProtectedRoute from '../components/ProtectedRoute';
 function ProfileContent() {
   const { user, refreshUser } = useAuth();
   const [name, setName] = useState(user?.name || '');
+  const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState(user?.phone || '');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
     setName(user?.name || '');
+    setEmail(user?.email || '');
     setPhone(user?.phone || '');
   }, [user]);
 
@@ -21,7 +23,7 @@ function ProfileContent() {
     setSaving(true);
     setMessage('');
     try {
-      await endpoints.users.updateMe({ name, phone });
+      await endpoints.users.updateMe({ name, email, phone });
       await refreshUser();
       setMessage('تم تحديث البيانات');
     } catch (err) {
@@ -46,7 +48,12 @@ function ProfileContent() {
         </div>
         <div>
           <label className="block text-sm font-medium text-laresa-cocoa mb-1">البريد</label>
-          <input type="email" value={user?.email || ''} disabled className="w-full rounded-lg border border-laresa-sand px-3 py-2 bg-laresa-sand/20" />
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full rounded-lg border border-laresa-sand px-3 py-2"
+          />
         </div>
         <div>
           <label className="block text-sm font-medium text-laresa-cocoa mb-1">الهاتف</label>
