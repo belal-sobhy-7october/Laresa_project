@@ -1,6 +1,7 @@
 const asyncHandler = require('express-async-handler');
 const { v4: uuidv4 } = require('uuid');
 const sharp = require('sharp');
+const { saveImage } = require('../utils/imageStorage');
 
 const { uploadMixOfImages } = require('../middlewares/uploadImageMiddleware');
 const factory = require('./handlersFactory');
@@ -22,14 +23,15 @@ exports.resizeProductImages = asyncHandler(async (req, res, next) => {
   if (req.files && req.files.imageCover) {
     const imageCoverFileName = `product-${uuidv4()}-${Date.now()}-cover.jpeg`;
 
-    await sharp(req.files.imageCover[0].buffer)
+    const stored = await sharp(req.files.imageCover[0].buffer)
       .resize(2000, 1333)
       .toFormat('jpeg')
       .jpeg({ quality: 95 })
-      .toFile(`uploads/products/${imageCoverFileName}`);
+      .toBuffer()
+      .then((buf) => saveImage(buf, 'products', imageCoverFileName));
 
     // Save image into our db
-    req.body.imageCover = imageCoverFileName;
+    req.body.imageCover = stored;
   }
   //2- Image processing for images
   if (req.files && req.files.images) {
@@ -38,13 +40,14 @@ exports.resizeProductImages = asyncHandler(async (req, res, next) => {
       req.files.images.map(async (img, index) => {
         const imageName = `product-${uuidv4()}-${Date.now()}-${index + 1}.jpeg`;
 
-        await sharp(img.buffer)
+        const stored = await sharp(img.buffer)
           .resize(2000, 1333)
           .toFormat('jpeg')
           .jpeg({ quality: 95 })
-          .toFile(`uploads/products/${imageName}`);
+          .toBuffer()
+          .then((buf) => saveImage(buf, 'products', imageName));
 
-        req.body.images.push(imageName);
+        req.body.images.push(stored);
       })
     );
   }

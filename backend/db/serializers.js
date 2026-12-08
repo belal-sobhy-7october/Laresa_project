@@ -6,10 +6,17 @@ const { query } = require('./pool');
 
 const BASE = () => process.env.BASE_URL || `http://localhost:${process.env.PORT || 8000}`;
 
-const brandImage = (file) => (file ? `${BASE()}/brands/${file}` : null);
-const categoryImage = (file) => (file ? `${BASE()}/categories/${file}` : null);
-const productCover = (file) => (file ? `${BASE()}/products/${file}` : null);
-const productImages = (files = []) => files.map((f) => `${BASE()}/products/${f}`);
+// Images are stored either as a bare filename (local uploads/ folder) or as a
+// full URL (Supabase Storage). Full URLs are returned unchanged.
+const fileUrl = (folder) => (file) => {
+  if (!file) return null;
+  if (/^https?:\/\//i.test(file)) return file;
+  return `${BASE()}/${folder}/${file}`;
+};
+const brandImage = fileUrl('brands');
+const categoryImage = fileUrl('categories');
+const productCover = fileUrl('products');
+const productImages = (files = []) => (files || []).map(fileUrl('products'));
 
 /* ------------------------------ Categories ------------------------------ */
 const mapCategory = (row) =>

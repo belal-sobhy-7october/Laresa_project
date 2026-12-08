@@ -9,7 +9,7 @@ const compression = require('compression');
 const rateLimit = require('express-rate-limit');
 const hpp = require('hpp');
 
-dotenv.config({ path: 'config.env' });
+dotenv.config({ path: path.join(__dirname, 'config.env') });
 // تجنّب كسر الاتصال بقاعدة البيانات إذا وُضعت مسافة بعد = في DATABASE_URL
 if (process.env.DATABASE_URL) process.env.DATABASE_URL = process.env.DATABASE_URL.trim();
 if (process.env.DB_URI) process.env.DB_URI = process.env.DB_URI.trim();
@@ -20,11 +20,18 @@ const dbConnection = require('./config/database');
 const mountRoutes = require('./routes');
 const { webhookCheckout } = require('./services/orderService');
 
-// Connect with db (PostgreSQL / Supabase)
-dbConnection();
+const isServerless = Boolean(process.env.VERCEL);
+
+// Connect with db (PostgreSQL / Supabase). On Vercel the pool is created
+// lazily on the first query, so a cold start doesn't block on a test query.
+if (!isServerless) dbConnection();
 
 // express app
 const app = express();
+
+// Behind Vercel / a reverse proxy the client IP is in X-Forwarded-For;
+// without this every visitor would share one rate-limit bucket.
+if (isServerless || process.env.TRUST_PROXY) app.set('trust proxy', 1);
 
 // Security: set secure HTTP headers
 app.use(helmet({ contentSecurityPolicy: false }));
@@ -117,16 +124,21 @@ app.all('*', (req, res, next) => {
 // Global error handling middleware for express
 app.use(globalError);
 
-const PORT = process.env.PORT || 8000;
-const server = app.listen(PORT, () => {
-  console.log(`App running running on port ${PORT}`);
-});
-
-// Handle rejection outside express
-process.on('unhandledRejection', (err) => {
-  console.error(`UnhandledRejection Errors: ${err.name} | ${err.message}`);
-  server.close(() => {
-    console.error(`Shutting down....`);
-    process.exit(1);
+// Vercel imports the app (api/index.js); locally we start the HTTP server.
+if (require.main === module) {
+  const PORT = process.env.PORT || 8000;
+  const server = app.listen(PORT, () => {
+    console.log(`App running running on port ${PORT}`);
   });
-});
+
+  // Handle rejection outside express
+  process.on('unhandledRejection', (err) => {
+    console.error(`UnhandledRejection Errors: ${err.name} | ${err.message}`);
+    server.close(() => {
+      console.error(`Shutting down....`);
+      process.exit(1);
+    });
+  });
+}
+
+module.exports = app;
