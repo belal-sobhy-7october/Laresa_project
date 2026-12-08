@@ -1,8 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { endpoints } from '../api/axios';
-import { ProductGridSkeleton } from '../components/ProductCardSkeleton';
 import ProductCard from '../components/ProductCard';
+import { ProductGridSkeleton } from '../components/ProductCardSkeleton';
+import BrandFallbackImage from '../components/BrandFallbackImage';
 import { useLanguage } from '../context/LanguageContext';
 import usePageTitle from '../hooks/usePageTitle';
 
@@ -39,18 +40,21 @@ export default function CategoryDetail() {
 
   if (loading) {
     return (
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div className="h-6 w-64 bg-laresa-sand/50 rounded animate-pulse mb-6" />
-        <div className="h-4 w-48 bg-laresa-sand/40 rounded animate-pulse mb-8" />
+      <div className="max-w-7xl mx-auto px-margin py-10">
+        <div className="h-6 w-64 bg-surface-container rounded animate-pulse mb-6" />
+        <div className="h-4 w-48 bg-surface-container-low rounded animate-pulse mb-8" />
         <ProductGridSkeleton count={8} />
       </div>
     );
   }
   if (error || !category) {
     return (
-      <div className="max-w-6xl mx-auto px-4 py-12 text-center">
-        <p className="text-red-600">{error || t('categories.notFound')}</p>
-        <Link to="/categories" className="text-laresa-brown mt-4 inline-block hover:underline focus-visible:ring-2 focus-visible:ring-laresa-brown focus-visible:ring-offset-2 rounded">
+      <div className="max-w-7xl mx-auto px-margin py-12 text-center">
+        <p className="text-red-600 font-body-sm">{error || t('categories.notFound')}</p>
+        <Link
+          to="/categories"
+          className="mt-4 inline-block text-laresa-brown font-medium hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded"
+        >
           ← {t('categories.backToCategories')}
         </Link>
       </div>
@@ -58,27 +62,33 @@ export default function CategoryDetail() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10">
-      <nav className="text-sm text-laresa-cocoa/70 mb-4" aria-label="Breadcrumb">
-        <Link to="/" className="hover:underline">{t('productDetail.home')}</Link>
+    <div className="max-w-7xl mx-auto px-margin py-10">
+      <nav className="text-sm text-on-surface-variant/70 mb-4" aria-label="Breadcrumb">
+        <Link to="/" className="hover:underline">
+          {t('productDetail.home')}
+        </Link>
         <span className="mx-2">/</span>
-        <Link to="/categories" className="hover:underline">{t('categories.title')}</Link>
+        <Link to="/categories" className="hover:underline">
+          {t('categories.title')}
+        </Link>
         <span className="mx-2">/</span>
-        <span className="text-laresa-cocoa">{category.nameAr || category.name}</span>
+        <span className="text-on-surface font-label-lg">{category.nameAr || category.name}</span>
       </nav>
-      <h1 className="font-display text-3xl font-semibold text-laresa-cocoa mb-6">
+      <h1 className="font-headline-lg text-headline-lg text-primary tracking-tight font-bold mb-6">
         {category.nameAr || category.name}
       </h1>
 
       {subcategories.length > 0 && (
         <div className="mb-10">
-          <h2 className="font-medium text-laresa-cocoa mb-3">{t('categories.subcategories')}</h2>
+          <h2 className="font-label-lg text-label-lg text-secondary font-bold text-sm mb-3">
+            {t('categories.subcategories')}
+          </h2>
           <div className="flex flex-wrap gap-2">
             {subcategories.map((sub) => (
               <Link
                 key={sub._id}
                 to={`/products?subcategory=${sub._id}`}
-                className="px-4 py-2 rounded-full bg-laresa-sand/50 text-laresa-cocoa text-sm hover:bg-laresa-warm/20 hover:shadow-glow transition-all duration-200 focus-visible:ring-2 focus-visible:ring-laresa-brown focus-visible:ring-offset-2"
+                className="px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant text-sm font-label-md hover:bg-surface-container-low hover:text-on-surface hover:shadow-glow transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 {sub.nameAr || sub.name}
               </Link>
@@ -87,11 +97,15 @@ export default function CategoryDetail() {
         </div>
       )}
 
-      <h2 className="font-medium text-laresa-cocoa mb-4">{t('categories.products')}</h2>
+      <h2 className="font-label-lg text-label-lg text-secondary font-bold text-sm mb-4">
+        {t('categories.products')}
+      </h2>
       {products.length === 0 ? (
-        <p className="text-laresa-cocoa/70">{t('categories.noProductsInCategory')}</p>
+        <p className="font-body-sm text-body-sm text-on-surface-variant">
+          {t('categories.noProductsInCategory')}
+        </p>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {products.map((p) => (
             <ProductCard key={p._id} product={p} />
           ))}

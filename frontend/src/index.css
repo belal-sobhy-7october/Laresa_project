@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,7 +9,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply font-sans text-laresa-cocoa antialiased;
+    @apply font-body text-on-surface antialiased;
   }
   /* Focus for accessibility - visible ring, smooth transition */
   button:focus-visible,
@@ -15,7 +17,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    @apply outline-none ring-2 ring-laresa-brown ring-offset-2 transition-shadow duration-200;
+    @apply outline-none ring-2 ring-primary ring-offset-2 transition-shadow duration-200;
   }
   /* Smooth transitions for interactive elements */
   button, a, [role="button"] {
@@ -41,9 +43,9 @@
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    theme('colors.laresa.sand / 0.4') 0%,
-    theme('colors.laresa.sand / 0.7') 50%,
-    theme('colors.laresa.sand / 0.4') 100%
+    theme('colors.surface-container-low / 0.4') 0%,
+    theme('colors.surface-container-low / 0.7') 50%,
+    theme('colors.surface-container-low / 0.4') 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
@@ -51,4 +53,23 @@
 @keyframes shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
+}
+
+/* Material Symbols Outlined font variation support */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
 }

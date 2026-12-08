@@ -23,7 +23,19 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // `_`-prefixed and PascalCase identifiers are intentionally ignored:
+      // they are often unused catch bindings or JSX-only component props.
+      'no-unused-vars': [
+        'error',
+        {
+          varsIgnorePattern: '^[A-Z_]',
+          argsIgnorePattern: '^[A-Z_]',
+          caughtErrorsIgnorePattern: '^[A-Z_]',
+        },
+      ],
+      'no-empty': ['error', { allowEmptyCatch: true }],
+      // Context modules legitimately export both a Provider and a hook.
+      'react-refresh/only-export-components': 'off',
     },
   },
 ])

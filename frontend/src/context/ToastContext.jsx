@@ -19,7 +19,9 @@ function playSubtleSound() {
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
     osc.start(ctx.currentTime);
     osc.stop(ctx.currentTime + 0.08);
-  } catch (_) {}
+  } catch {
+    /* Audio feedback is optional; ignore unsupported browsers. */
+  }
 }
 
 export function ToastProvider({ children }) {

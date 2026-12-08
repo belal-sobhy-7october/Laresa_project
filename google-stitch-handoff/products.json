@@ -1,0 +1,1433 @@
+{
+  "generatedAt": "2026-11-19T12:06:47.975Z",
+  "source": "Real backend data: local PostgreSQL cluster on port 5433 via http://localhost:8000/api/v1. No mock products.",
+  "counts": {
+    "products": 33,
+    "categories": 7,
+    "subcategories": 35,
+    "brands": 0,
+    "productsWithBackendImages": 0
+  },
+  "categories": [
+    {
+      "id": "87bf4071-0edf-4867-871e-6eebb935326f",
+      "name": "Baking Ingredients",
+      "nameAr": "خامات الحلويات",
+      "slug": "baking-ingredients",
+      "image": null
+    },
+    {
+      "id": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4",
+      "name": "Nuts",
+      "nameAr": "المكسرات",
+      "slug": "nuts",
+      "image": null
+    },
+    {
+      "id": "29f7f433-03da-47c4-a1c1-31275650742c",
+      "name": "Syrian Products",
+      "nameAr": "منتجات سورية",
+      "slug": "syrian-products",
+      "image": null
+    },
+    {
+      "id": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+      "name": "Baking Tools",
+      "nameAr": "أدوات الحلواني",
+      "slug": "baking-tools",
+      "image": null
+    },
+    {
+      "id": "f57b1d9a-8469-4c56-a772-f7f5a31d7c20",
+      "name": "Cake Decoration",
+      "nameAr": "تزيين الكيك",
+      "slug": "cake-decoration",
+      "image": null
+    },
+    {
+      "id": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8",
+      "name": "Packaging",
+      "nameAr": "التغليف",
+      "slug": "packaging",
+      "image": null
+    },
+    {
+      "id": "9baa9a77-421e-482f-855a-da9a813e30b8",
+      "name": "Ramadan Products",
+      "nameAr": "منتجات رمضان",
+      "slug": "ramadan-products",
+      "image": null
+    }
+  ],
+  "subcategories": [
+    {
+      "id": "13df0efd-73d1-4bd1-b3b2-673d5cc71f3a",
+      "name": "Chocolate",
+      "nameAr": "شوكولاتة",
+      "category": "87bf4071-0edf-4867-871e-6eebb935326f",
+      "image": null
+    },
+    {
+      "id": "dd32e9f6-82f7-40c7-b5b7-be2b52ee2451",
+      "name": "Cocoa",
+      "nameAr": "كاكاو",
+      "category": "87bf4071-0edf-4867-871e-6eebb935326f",
+      "image": null
+    },
+    {
+      "id": "17ee5e8c-5aa8-4625-b722-87ae2b7d76bb",
+      "name": "Chantilly Cream",
+      "nameAr": "كريم شانتيه",
+      "category": "87bf4071-0edf-4867-871e-6eebb935326f",
+      "image": null
+    },
+    {
+      "id": "52ed6ae5-f2e7-473a-8c20-680d1e6d2253",
+      "name": "Gelatin",
+      "nameAr": "جيلاتين",
+      "category": "87bf4071-0edf-4867-871e-6eebb935326f",
+      "image": null
+    },
+    {
+      "id": "699760f1-e766-4e71-b298-9ca64def7b1a",
+      "name": "Food Colors",
+      "nameAr": "ألوان طعام",
+      "category": "87bf4071-0edf-4867-871e-6eebb935326f",
+      "image": null
+    },
+    {
+      "id": "60cb0b56-4693-45b5-9b4c-67887b9ae4a9",
+      "name": "Flavors",
+      "nameAr": "نكهات",
+      "category": "87bf4071-0edf-4867-871e-6eebb935326f",
+      "image": null
+    },
+    {
+      "id": "bee5dd52-abdb-4295-b0f3-77ffc65edb91",
+      "name": "Baking Powder",
+      "nameAr": "بيكنج بودر",
+      "category": "87bf4071-0edf-4867-871e-6eebb935326f",
+      "image": null
+    },
+    {
+      "id": "0176ee68-bde3-47e8-ba79-e54cab56c282",
+      "name": "Yeast",
+      "nameAr": "خميرة",
+      "category": "87bf4071-0edf-4867-871e-6eebb935326f",
+      "image": null
+    },
+    {
+      "id": "ec98ee8c-be60-4d1b-b62b-26b72d67dd57",
+      "name": "Almonds",
+      "nameAr": "لوز",
+      "category": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4",
+      "image": null
+    },
+    {
+      "id": "8affcfb0-8b50-417c-9be4-7a58dfc20650",
+      "name": "Hazelnuts",
+      "nameAr": "بندق",
+      "category": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4",
+      "image": null
+    },
+    {
+      "id": "e2bde0a4-f260-4e36-a42c-3aa7e8ccaefb",
+      "name": "Pistachios",
+      "nameAr": "فستق",
+      "category": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4",
+      "image": null
+    },
+    {
+      "id": "793b1c3e-5133-4c2b-80c5-43608fef18d7",
+      "name": "Walnuts",
+      "nameAr": "عين جمل",
+      "category": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4",
+      "image": null
+    },
+    {
+      "id": "4f639e1d-1b3f-4388-9a7f-e0cf600c8991",
+      "name": "Mixed Nuts",
+      "nameAr": "مكسرات مشكلة",
+      "category": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4",
+      "image": null
+    },
+    {
+      "id": "5847300c-eb66-4291-ac2b-3f7d1e82278a",
+      "name": "Aleppo Pistachios",
+      "nameAr": "فستق حلبي",
+      "category": "29f7f433-03da-47c4-a1c1-31275650742c",
+      "image": null
+    },
+    {
+      "id": "2c895be9-9367-46a1-9690-9d60ad646eb2",
+      "name": "Qatar",
+      "nameAr": "قطر",
+      "category": "29f7f433-03da-47c4-a1c1-31275650742c",
+      "image": null
+    },
+    {
+      "id": "0e12311b-3ebc-48b2-a9f6-06d344da6552",
+      "name": "Arabic Ghee",
+      "nameAr": "سمن عربي",
+      "category": "29f7f433-03da-47c4-a1c1-31275650742c",
+      "image": null
+    },
+    {
+      "id": "927bfdca-13c6-4456-be1c-b22d3641b1f4",
+      "name": "Date Paste",
+      "nameAr": "معجون تمر",
+      "category": "29f7f433-03da-47c4-a1c1-31275650742c",
+      "image": null
+    },
+    {
+      "id": "9955898f-4b10-44e6-83d7-78ab5abd6a02",
+      "name": "Cake Pans",
+      "nameAr": "قوالب كيك",
+      "category": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+      "image": null
+    },
+    {
+      "id": "db312495-d9a3-451a-8dcb-7dfd82daebea",
+      "name": "Whisks",
+      "nameAr": "مضارب",
+      "category": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+      "image": null
+    },
+    {
+      "id": "75d13c03-dd31-4559-8a54-252e7d580e75",
+      "name": "Kitchen Scale",
+      "nameAr": "ميزان مطبخ",
+      "category": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+      "image": null
+    },
+    {
+      "id": "28bc5061-9411-4f87-9d3d-f97b2d0e5e5c",
+      "name": "Baking Trays",
+      "nameAr": "صواني",
+      "category": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+      "image": null
+    },
+    {
+      "id": "8563c2dd-9888-446d-847c-9ed38367a313",
+      "name": "Spatulas",
+      "nameAr": "سباتولا",
+      "category": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+      "image": null
+    },
+    {
+      "id": "007bff9e-c57c-410c-ad13-00d2a1389f63",
+      "name": "Silicone Molds",
+      "nameAr": "قوالب سيليكون",
+      "category": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+      "image": null
+    },
+    {
+      "id": "9b60d655-821e-458b-87e4-1ca968377955",
+      "name": "Sprinkles",
+      "nameAr": "سبرينكلز",
+      "category": "f57b1d9a-8469-4c56-a772-f7f5a31d7c20",
+      "image": null
+    },
+    {
+      "id": "1e1a9e55-1826-42e8-a2c1-5ed3f231978e",
+      "name": "Sugar Paste",
+      "nameAr": "عجينة السكر",
+      "category": "f57b1d9a-8469-4c56-a772-f7f5a31d7c20",
+      "image": null
+    },
+    {
+      "id": "eef60b22-0426-4a97-a4a5-c2bc710da049",
+      "name": "Shaping Tools",
+      "nameAr": "أدوات تشكيل",
+      "category": "f57b1d9a-8469-4c56-a772-f7f5a31d7c20",
+      "image": null
+    },
+    {
+      "id": "9b915be4-8402-4c1f-8bd9-503b868fff26",
+      "name": "Cake Printing",
+      "nameAr": "طباعة كيك",
+      "category": "f57b1d9a-8469-4c56-a772-f7f5a31d7c20",
+      "image": null
+    },
+    {
+      "id": "0364cc9e-a4bf-409c-ba54-e72f650d51ff",
+      "name": "Cake Boxes",
+      "nameAr": "علب كيك",
+      "category": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8",
+      "image": null
+    },
+    {
+      "id": "08451b97-b07d-42d4-be1c-9c1cc7fa924b",
+      "name": "Sweet Boxes",
+      "nameAr": "علب حلويات",
+      "category": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8",
+      "image": null
+    },
+    {
+      "id": "20d3771e-9e9b-459d-813f-311911cb01ef",
+      "name": "Bags",
+      "nameAr": "أكياس",
+      "category": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8",
+      "image": null
+    },
+    {
+      "id": "90ddafec-aa29-4bd9-b92d-7a0f1725c861",
+      "name": "Stickers",
+      "nameAr": "استيكرات",
+      "category": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8",
+      "image": null
+    },
+    {
+      "id": "f43ebd57-8649-448c-beac-48d09296fc18",
+      "name": "Nuts",
+      "nameAr": "مكسرات",
+      "category": "9baa9a77-421e-482f-855a-da9a813e30b8",
+      "image": null
+    },
+    {
+      "id": "c022ff84-f768-4531-9d2f-86a0dd089641",
+      "name": "Qamar Al-Din",
+      "nameAr": "قمر الدين",
+      "category": "9baa9a77-421e-482f-855a-da9a813e30b8",
+      "image": null
+    },
+    {
+      "id": "4a1d49e1-c4ff-424d-96cc-85c958e3aecf",
+      "name": "Dates",
+      "nameAr": "تمر",
+      "category": "9baa9a77-421e-482f-855a-da9a813e30b8",
+      "image": null
+    },
+    {
+      "id": "87a311d6-a0fa-4a0d-97b9-61ddfba2ee69",
+      "name": "Kunafa & Qatayef Supplies",
+      "nameAr": "مستلزمات الكنافة والقطايف",
+      "category": "9baa9a77-421e-482f-855a-da9a813e30b8",
+      "image": null
+    }
+  ],
+  "products": [
+    {
+      "index": 1,
+      "id": "ca724558-9ae0-4e37-8eed-40f0fc9939a8",
+      "slug": "kakaw-kham-fakhr-250-jram",
+      "title": "كاكاو خام فاخر 250 جرام",
+      "description": "بودرة كاكاو خام بنسبة زبدة عالية، لون داكن ونكهة مركزة، مثالية للكيك والبراوني والكوكيز.",
+      "price": 60,
+      "priceAfterDiscount": null,
+      "stock": 50,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "87bf4071-0edf-4867-871e-6eebb935326f",
+        "name": "Baking Ingredients",
+        "nameAr": "خامات الحلويات",
+        "slug": "baking-ingredients"
+      },
+      "subcategories": [
+        {
+          "id": "dd32e9f6-82f7-40c7-b5b7-be2b52ee2451",
+          "name": "Cocoa",
+          "nameAr": "كاكاو",
+          "categoryId": "87bf4071-0edf-4867-871e-6eebb935326f"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "كاكاو خام فاخر 250 جرام — Cocoa — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 2,
+      "id": "2a19045a-49ec-47ec-a3d8-aa2c943f06eb",
+      "slug": "byknj-bwdr-bdwn-alwmnywm-500-jram",
+      "title": "بيكنج بودر بدون ألومنيوم 500 جرام",
+      "description": "بيكنج بودر بدون ألومنيوم، رفع ممتاز للكيك دون طعم معدني، عبوة 500 جرام.",
+      "price": 30,
+      "priceAfterDiscount": null,
+      "stock": 70,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "87bf4071-0edf-4867-871e-6eebb935326f",
+        "name": "Baking Ingredients",
+        "nameAr": "خامات الحلويات",
+        "slug": "baking-ingredients"
+      },
+      "subcategories": [
+        {
+          "id": "bee5dd52-abdb-4295-b0f3-77ffc65edb91",
+          "name": "Baking Powder",
+          "nameAr": "بيكنج بودر",
+          "categoryId": "87bf4071-0edf-4867-871e-6eebb935326f"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "بيكنج بودر بدون ألومنيوم 500 جرام — Baking Powder — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 3,
+      "id": "2288c224-7799-4e70-98c2-188ec6c5c6b4",
+      "slug": "lwz-ny-msry-swbrym-1-kylw",
+      "title": "لوز ني مصري سوبريم 1 كيلو",
+      "description": "لوز ني مصري سوبريم حبات كاملة، طازج ومقرمش، مناسب للأكل المباشر والحلويات.",
+      "price": 380,
+      "priceAfterDiscount": null,
+      "stock": 20,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4",
+        "name": "Nuts",
+        "nameAr": "المكسرات",
+        "slug": "nuts"
+      },
+      "subcategories": [
+        {
+          "id": "ec98ee8c-be60-4d1b-b62b-26b72d67dd57",
+          "name": "Almonds",
+          "nameAr": "لوز",
+          "categoryId": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "لوز ني مصري سوبريم 1 كيلو — Almonds — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 4,
+      "id": "a2781398-58f8-40d1-9fd9-37b857ce2e61",
+      "slug": "bndq-trky-mhms-500-jram",
+      "title": "بندق تركي محمص 500 جرام",
+      "description": "بندق تركي محمص بقشرة مزدوجة، نكهة قوية مناسبة للنوتيلا والشوكولاتة والحلويات.",
+      "price": 290,
+      "priceAfterDiscount": null,
+      "stock": 25,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4",
+        "name": "Nuts",
+        "nameAr": "المكسرات",
+        "slug": "nuts"
+      },
+      "subcategories": [
+        {
+          "id": "8affcfb0-8b50-417c-9be4-7a58dfc20650",
+          "name": "Hazelnuts",
+          "nameAr": "بندق",
+          "categoryId": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "بندق تركي محمص 500 جرام — Hazelnuts — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 5,
+      "id": "cbca5e4f-fe92-44ee-98c6-cb0178734530",
+      "slug": "fstq-ayn-jml-hlby-1-kylw",
+      "title": "فستق عين جمل حلبي 1 كيلو",
+      "description": "فستق حلبي أخضر فاخر، محمص ومملح قليلاً، الأفضل للحلويات الشرقية والبقلاوة.",
+      "price": 560,
+      "priceAfterDiscount": null,
+      "stock": 15,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4",
+        "name": "Nuts",
+        "nameAr": "المكسرات",
+        "slug": "nuts"
+      },
+      "subcategories": [
+        {
+          "id": "e2bde0a4-f260-4e36-a42c-3aa7e8ccaefb",
+          "name": "Pistachios",
+          "nameAr": "فستق",
+          "categoryId": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "فستق عين جمل حلبي 1 كيلو — Pistachios — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 6,
+      "id": "f2412fcb-6ebc-4681-90d2-ec9cc551b554",
+      "slug": "ayn-jml-nsf-hbh-1-kylw",
+      "title": "عين جمل نصف حبة 1 كيلو",
+      "description": "عين جمل نصف حبة بلون فاتح وطعم حلو، مثالي للكيك والمعمول والحلويات.",
+      "price": 320,
+      "priceAfterDiscount": null,
+      "stock": 22,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4",
+        "name": "Nuts",
+        "nameAr": "المكسرات",
+        "slug": "nuts"
+      },
+      "subcategories": [
+        {
+          "id": "793b1c3e-5133-4c2b-80c5-43608fef18d7",
+          "name": "Walnuts",
+          "nameAr": "عين جمل",
+          "categoryId": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "عين جمل نصف حبة 1 كيلو — Walnuts — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 7,
+      "id": "f1a5547f-173e-4f4e-a9da-7b0b22f95c13",
+      "slug": "mksrat-mshklh-fakhrh-1-kylw",
+      "title": "مكسرات مشكلة فاخرة 1 كيلو",
+      "description": "خليط فاخر من اللوز والكاجو والبندق والفستق، محمص بالزيت النقي وملح خفيف.",
+      "price": 450,
+      "priceAfterDiscount": null,
+      "stock": 18,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4",
+        "name": "Nuts",
+        "nameAr": "المكسرات",
+        "slug": "nuts"
+      },
+      "subcategories": [
+        {
+          "id": "4f639e1d-1b3f-4388-9a7f-e0cf600c8991",
+          "name": "Mixed Nuts",
+          "nameAr": "مكسرات مشكلة",
+          "categoryId": "9dfe9f57-4bfa-40e4-815f-d1842f26cda4"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "مكسرات مشكلة فاخرة 1 كيلو — Mixed Nuts — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 8,
+      "id": "f66a7229-59d9-40a5-9692-9e6feadb350c",
+      "slug": "fstq-hlby-akhdhr-mqshr-500-jram",
+      "title": "فستق حلبي أخضر مقشر 500 جرام",
+      "description": "فستق حلبي أخضر مقشر بالكامل، الأفضل لتزيين الحلويات الشامية والآيس كريم.",
+      "price": 420,
+      "priceAfterDiscount": null,
+      "stock": 20,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "29f7f433-03da-47c4-a1c1-31275650742c",
+        "name": "Syrian Products",
+        "nameAr": "منتجات سورية",
+        "slug": "syrian-products"
+      },
+      "subcategories": [
+        {
+          "id": "5847300c-eb66-4291-ac2b-3f7d1e82278a",
+          "name": "Aleppo Pistachios",
+          "nameAr": "فستق حلبي",
+          "categoryId": "29f7f433-03da-47c4-a1c1-31275650742c"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "فستق حلبي أخضر مقشر 500 جرام — Aleppo Pistachios — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 9,
+      "id": "5053db92-28a1-42fe-ac8f-0b485f1bee74",
+      "slug": "qtr-byty-jahz-1-kylw",
+      "title": "قطر بيتي جاهز 1 كيلو",
+      "description": "قطر بيتي جاهز بمكونات طبيعية، قوام مثالي للبقلاوة والكنافة والقطايف.",
+      "price": 55,
+      "priceAfterDiscount": null,
+      "stock": 40,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "29f7f433-03da-47c4-a1c1-31275650742c",
+        "name": "Syrian Products",
+        "nameAr": "منتجات سورية",
+        "slug": "syrian-products"
+      },
+      "subcategories": [
+        {
+          "id": "2c895be9-9367-46a1-9690-9d60ad646eb2",
+          "name": "Qatar",
+          "nameAr": "قطر",
+          "categoryId": "29f7f433-03da-47c4-a1c1-31275650742c"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "قطر بيتي جاهز 1 كيلو — Qatar — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 10,
+      "id": "0c7ec9c7-52dc-40fb-8b31-5fa75dd4028e",
+      "slug": "smn-arby-shamy-asly-900-jram",
+      "title": "سمن عربي شامي أصلي 900 جرام",
+      "description": "سمن عربي شامي أصلي، نكهة قوية وعطر مميز، اللي بيفرق في الكنافة والمعمول والحلويات الشرقية.",
+      "price": 210,
+      "priceAfterDiscount": null,
+      "stock": 25,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "29f7f433-03da-47c4-a1c1-31275650742c",
+        "name": "Syrian Products",
+        "nameAr": "منتجات سورية",
+        "slug": "syrian-products"
+      },
+      "subcategories": [
+        {
+          "id": "0e12311b-3ebc-48b2-a9f6-06d344da6552",
+          "name": "Arabic Ghee",
+          "nameAr": "سمن عربي",
+          "categoryId": "29f7f433-03da-47c4-a1c1-31275650742c"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "سمن عربي شامي أصلي 900 جرام — Arabic Ghee — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 11,
+      "id": "5fb6ec41-3868-4ea5-9463-a41636fe6791",
+      "slug": "majwn-tmr-swry-1-kylw",
+      "title": "معجون تمر سوري 1 كيلو",
+      "description": "معجون تمر سوري ناعم بدون سكر مضاف، جاهز للمعمول والمبرومة والحلويات.",
+      "price": 95,
+      "priceAfterDiscount": null,
+      "stock": 30,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "29f7f433-03da-47c4-a1c1-31275650742c",
+        "name": "Syrian Products",
+        "nameAr": "منتجات سورية",
+        "slug": "syrian-products"
+      },
+      "subcategories": [
+        {
+          "id": "927bfdca-13c6-4456-be1c-b22d3641b1f4",
+          "name": "Date Paste",
+          "nameAr": "معجون تمر",
+          "categoryId": "29f7f433-03da-47c4-a1c1-31275650742c"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "معجون تمر سوري 1 كيلو — Date Paste — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 12,
+      "id": "40d68fda-49df-41fb-8790-8033fdb589eb",
+      "slug": "qalb-kyk-sbrnj-fwrm-24-sm",
+      "title": "قالب كيك سبرنج فورم 24 سم",
+      "description": "قالب كيك سبرنج فورم 24 سم بطبقة تيفل مانعة للالتصاق، قاعدة قابلة للفصل لسهولة إخراج الكيك.",
+      "price": 220,
+      "priceAfterDiscount": null,
+      "stock": 15,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+        "name": "Baking Tools",
+        "nameAr": "أدوات الحلواني",
+        "slug": "baking-tools"
+      },
+      "subcategories": [
+        {
+          "id": "9955898f-4b10-44e6-83d7-78ab5abd6a02",
+          "name": "Cake Pans",
+          "nameAr": "قوالب كيك",
+          "categoryId": "ae32ecaf-28c5-4291-a24c-f28b3852b73c"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "قالب كيك سبرنج فورم 24 سم — Cake Pans — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 13,
+      "id": "563b2644-ac2c-4db6-a7f1-3198ac4537b3",
+      "slug": "mdhrb-khrbaey-5-sraat",
+      "title": "مضرب كهربائي 5 سرعات",
+      "description": "مضرب كهربائي 5 سرعات مع 2 مضربين و2 عجانين، قوة 300 واط، مناسب لكل أعمال الحلويات.",
+      "price": 480,
+      "priceAfterDiscount": null,
+      "stock": 12,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+        "name": "Baking Tools",
+        "nameAr": "أدوات الحلواني",
+        "slug": "baking-tools"
+      },
+      "subcategories": [
+        {
+          "id": "db312495-d9a3-451a-8dcb-7dfd82daebea",
+          "name": "Whisks",
+          "nameAr": "مضارب",
+          "categoryId": "ae32ecaf-28c5-4291-a24c-f28b3852b73c"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "مضرب كهربائي 5 سرعات — Whisks — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 14,
+      "id": "5bb4ae4b-525b-418a-a36d-1ef0967a809f",
+      "slug": "myzan-mtbkh-rqmy-10-kjm",
+      "title": "ميزان مطبخ رقمي 10 كجم",
+      "description": "ميزان مطبخ رقمي دقيق حتى 10 كجم بدقة 1 جرام، شاشة LCD ووظيفة تصفير.",
+      "price": 190,
+      "priceAfterDiscount": null,
+      "stock": 20,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+        "name": "Baking Tools",
+        "nameAr": "أدوات الحلواني",
+        "slug": "baking-tools"
+      },
+      "subcategories": [
+        {
+          "id": "75d13c03-dd31-4559-8a54-252e7d580e75",
+          "name": "Kitchen Scale",
+          "nameAr": "ميزان مطبخ",
+          "categoryId": "ae32ecaf-28c5-4291-a24c-f28b3852b73c"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "ميزان مطبخ رقمي 10 كجم — Kitchen Scale — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 15,
+      "id": "95ae8970-202f-41f7-bd9e-ba42e375b676",
+      "slug": "synyh-frn-tyfl-msttylh",
+      "title": "صينية فرن تيفل مستطيلة",
+      "description": "صينية فرن مستطيلة بطبقة تيفل سميكة، توزيع حرارة ممتاز، مناسبة للكيك الصواني والبسكوت.",
+      "price": 160,
+      "priceAfterDiscount": null,
+      "stock": 18,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+        "name": "Baking Tools",
+        "nameAr": "أدوات الحلواني",
+        "slug": "baking-tools"
+      },
+      "subcategories": [
+        {
+          "id": "28bc5061-9411-4f87-9d3d-f97b2d0e5e5c",
+          "name": "Baking Trays",
+          "nameAr": "صواني",
+          "categoryId": "ae32ecaf-28c5-4291-a24c-f28b3852b73c"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "صينية فرن تيفل مستطيلة — Baking Trays — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 16,
+      "id": "d90001a2-e93b-4022-8775-ccde35a36d7a",
+      "slug": "sbatwla-sylykwn-mqawmh-llhrarh",
+      "title": "سباتولا سيليكون مقاومة للحرارة",
+      "description": "سباتولا سيليكون عالية الجودة مقاومة للحرارة حتى 230 درجة، لا تخدش أواني التيفلون.",
+      "price": 45,
+      "priceAfterDiscount": null,
+      "stock": 50,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+        "name": "Baking Tools",
+        "nameAr": "أدوات الحلواني",
+        "slug": "baking-tools"
+      },
+      "subcategories": [
+        {
+          "id": "8563c2dd-9888-446d-847c-9ed38367a313",
+          "name": "Spatulas",
+          "nameAr": "سباتولا",
+          "categoryId": "ae32ecaf-28c5-4291-a24c-f28b3852b73c"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "سباتولا سيليكون مقاومة للحرارة — Spatulas — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 17,
+      "id": "12e5d824-322b-4002-a9e0-e906ad592f2f",
+      "slug": "shwkwlath-ballbn-llthdhyr-1-kylw",
+      "title": "شوكولاتة باللبن للتحضير 1 كيلو",
+      "description": "شوكولاتة باللبن ممتازة لتحضير الحلويات والكريمات، طعم غني وقوام ناعم، عبوة اقتصادية 1 كيلو للاستخدام المنزلي والمحلات.",
+      "price": 95,
+      "priceAfterDiscount": null,
+      "stock": 31,
+      "sold": 4,
+      "ratingsAverage": 3,
+      "ratingsQuantity": 1,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "87bf4071-0edf-4867-871e-6eebb935326f",
+        "name": "Baking Ingredients",
+        "nameAr": "خامات الحلويات",
+        "slug": "baking-ingredients"
+      },
+      "subcategories": [
+        {
+          "id": "13df0efd-73d1-4bd1-b3b2-673d5cc71f3a",
+          "name": "Chocolate",
+          "nameAr": "شوكولاتة",
+          "categoryId": "87bf4071-0edf-4867-871e-6eebb935326f"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "شوكولاتة باللبن للتحضير 1 كيلو — Chocolate — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 18,
+      "id": "83e41c11-038e-4e53-ba56-738eb1169c97",
+      "slug": "krym-shantyh-mshwq-1-kylw",
+      "title": "كريم شانتيه مسحوق 1 كيلو",
+      "description": "مسحوق كريم شانتيه فرنسي يخفق مع ماء أو لبن، ثبات عالي ولمعة مميزة على الكيك، عبوة 1 كيلو.",
+      "price": 120,
+      "priceAfterDiscount": null,
+      "stock": 28,
+      "sold": 2,
+      "ratingsAverage": 3,
+      "ratingsQuantity": 1,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "87bf4071-0edf-4867-871e-6eebb935326f",
+        "name": "Baking Ingredients",
+        "nameAr": "خامات الحلويات",
+        "slug": "baking-ingredients"
+      },
+      "subcategories": [
+        {
+          "id": "17ee5e8c-5aa8-4625-b722-87ae2b7d76bb",
+          "name": "Chantilly Cream",
+          "nameAr": "كريم شانتيه",
+          "categoryId": "87bf4071-0edf-4867-871e-6eebb935326f"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "كريم شانتيه مسحوق 1 كيلو — Chantilly Cream — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 19,
+      "id": "e8d9f57b-31d0-40a8-a369-485d9ab4bb90",
+      "slug": "jylatyn-awrnj-bwdrh-100-jram",
+      "title": "جيلاتين أورنج بودرة 100 جرام",
+      "description": "جيلاتين بودرة عالي الجودة للتحضيرات والموس والمشكلات الباردة، يذوب بسهولة بدون رائحة.",
+      "price": 35,
+      "priceAfterDiscount": null,
+      "stock": 58,
+      "sold": 2,
+      "ratingsAverage": 3,
+      "ratingsQuantity": 1,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "87bf4071-0edf-4867-871e-6eebb935326f",
+        "name": "Baking Ingredients",
+        "nameAr": "خامات الحلويات",
+        "slug": "baking-ingredients"
+      },
+      "subcategories": [
+        {
+          "id": "52ed6ae5-f2e7-473a-8c20-680d1e6d2253",
+          "name": "Gelatin",
+          "nameAr": "جيلاتين",
+          "categoryId": "87bf4071-0edf-4867-871e-6eebb935326f"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "جيلاتين أورنج بودرة 100 جرام — Gelatin — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 20,
+      "id": "10ff2078-4ce0-4cb7-b0bb-b05e6776aae6",
+      "slug": "alwan-taam-jl-12-lwn",
+      "title": "ألوان طعام جل - 12 لون",
+      "description": "طقم ألوان طعام جل مركزة آمنة للأكل، 12 لون أساسي، قطرات قليلة تكفي لصبغ العجائن والكريمات.",
+      "price": 150,
+      "priceAfterDiscount": null,
+      "stock": 23,
+      "sold": 2,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "87bf4071-0edf-4867-871e-6eebb935326f",
+        "name": "Baking Ingredients",
+        "nameAr": "خامات الحلويات",
+        "slug": "baking-ingredients"
+      },
+      "subcategories": [
+        {
+          "id": "699760f1-e766-4e71-b298-9ca64def7b1a",
+          "name": "Food Colors",
+          "nameAr": "ألوان طعام",
+          "categoryId": "87bf4071-0edf-4867-871e-6eebb935326f"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "ألوان طعام جل - 12 لون — Food Colors — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 21,
+      "id": "c95168d5-16fe-4b74-b632-a7671098f98b",
+      "slug": "nkhh-fanylya-tbyayh-100-ml",
+      "title": "نكهة فانيليا طبيعية 100 مل",
+      "description": "خلاصة فانيليا طبيعية عالية التركيز، تعطي نكهة فانيليا غنية للكيك والكريمات والبسكوت.",
+      "price": 70,
+      "priceAfterDiscount": null,
+      "stock": 43,
+      "sold": 2,
+      "ratingsAverage": 3,
+      "ratingsQuantity": 1,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "87bf4071-0edf-4867-871e-6eebb935326f",
+        "name": "Baking Ingredients",
+        "nameAr": "خامات الحلويات",
+        "slug": "baking-ingredients"
+      },
+      "subcategories": [
+        {
+          "id": "60cb0b56-4693-45b5-9b4c-67887b9ae4a9",
+          "name": "Flavors",
+          "nameAr": "نكهات",
+          "categoryId": "87bf4071-0edf-4867-871e-6eebb935326f"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "نكهة فانيليا طبيعية 100 مل — Flavors — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 22,
+      "id": "d78f7e33-a5e0-45b4-9e42-968f735ddd00",
+      "slug": "qalb-sylykwn-rwz-6-qwalb",
+      "title": "قالب سيليكون روز 6 قوالب",
+      "description": "قالب سيليكون روز لـ 6 قوالب منحنية، سهل التقشير ومثالي للموس والجيلي والشوكولاتة.",
+      "price": 120,
+      "priceAfterDiscount": null,
+      "stock": 22,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "ae32ecaf-28c5-4291-a24c-f28b3852b73c",
+        "name": "Baking Tools",
+        "nameAr": "أدوات الحلواني",
+        "slug": "baking-tools"
+      },
+      "subcategories": [
+        {
+          "id": "007bff9e-c57c-410c-ad13-00d2a1389f63",
+          "name": "Silicone Molds",
+          "nameAr": "قوالب سيليكون",
+          "categoryId": "ae32ecaf-28c5-4291-a24c-f28b3852b73c"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "قالب سيليكون روز 6 قوالب — Silicone Molds — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 23,
+      "id": "23c58881-5899-4197-a79f-9c47b5d7702f",
+      "slug": "sbrynklz-shwkwlath-3-alwan-500-jram",
+      "title": "سبرينكلز شوكولاتة 3 ألوان 500 جرام",
+      "description": "سبرينكلز شوكولاتة مقرمشة بثلاث ألوان، لتزيين الكيك والدونات والكوكيز.",
+      "price": 75,
+      "priceAfterDiscount": null,
+      "stock": 35,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "f57b1d9a-8469-4c56-a772-f7f5a31d7c20",
+        "name": "Cake Decoration",
+        "nameAr": "تزيين الكيك",
+        "slug": "cake-decoration"
+      },
+      "subcategories": [
+        {
+          "id": "9b60d655-821e-458b-87e4-1ca968377955",
+          "name": "Sprinkles",
+          "nameAr": "سبرينكلز",
+          "categoryId": "f57b1d9a-8469-4c56-a772-f7f5a31d7c20"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "سبرينكلز شوكولاتة 3 ألوان 500 جرام — Sprinkles — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 24,
+      "id": "dce1f527-5506-4ac9-bf9d-82f62530c24c",
+      "slug": "ajynh-skr-fwndant-abydh-1-kylw",
+      "title": "عجينة سكر فوندانت أبيض 1 كيلو",
+      "description": "فوندانت أبيض مطاطي سهل الفرد، قوام مثالي للتمثال والتغطية، مذاق جيد ولمعة مميزة.",
+      "price": 140,
+      "priceAfterDiscount": null,
+      "stock": 20,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "f57b1d9a-8469-4c56-a772-f7f5a31d7c20",
+        "name": "Cake Decoration",
+        "nameAr": "تزيين الكيك",
+        "slug": "cake-decoration"
+      },
+      "subcategories": [
+        {
+          "id": "1e1a9e55-1826-42e8-a2c1-5ed3f231978e",
+          "name": "Sugar Paste",
+          "nameAr": "عجينة السكر",
+          "categoryId": "f57b1d9a-8469-4c56-a772-f7f5a31d7c20"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "عجينة سكر فوندانت أبيض 1 كيلو — Sugar Paste — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 25,
+      "id": "3b5be4d6-d371-4030-b4cb-ac16b02094ec",
+      "slug": "tqm-adwat-tshkyl-fwndant-14-qtah",
+      "title": "طقم أدوات تشكيل فوندانت 14 قطعة",
+      "description": "طقم 14 قطعة أدوات تشكيل فوندانت بلاستيك آمن، لعمل الزهور والدموع والتفاصيل.",
+      "price": 110,
+      "priceAfterDiscount": null,
+      "stock": 25,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "f57b1d9a-8469-4c56-a772-f7f5a31d7c20",
+        "name": "Cake Decoration",
+        "nameAr": "تزيين الكيك",
+        "slug": "cake-decoration"
+      },
+      "subcategories": [
+        {
+          "id": "eef60b22-0426-4a97-a4a5-c2bc710da049",
+          "name": "Shaping Tools",
+          "nameAr": "أدوات تشكيل",
+          "categoryId": "f57b1d9a-8469-4c56-a772-f7f5a31d7c20"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "طقم أدوات تشكيل فوندانت 14 قطعة — Shaping Tools — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 26,
+      "id": "eceace86-b0b5-42cb-a505-61b959aa90f6",
+      "slug": "alb-kyk-mqasat-mkhtlfh-(10-alb)",
+      "title": "علب كيك مقاسات مختلفة (10 علب)",
+      "description": "علب كيك كرتون مقوى بتجهيز سهل الطي، شفافة من الأعلى، متوفرة بمقاسات مختلفة.",
+      "price": 130,
+      "priceAfterDiscount": null,
+      "stock": 30,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8",
+        "name": "Packaging",
+        "nameAr": "التغليف",
+        "slug": "packaging"
+      },
+      "subcategories": [
+        {
+          "id": "0364cc9e-a4bf-409c-ba54-e72f650d51ff",
+          "name": "Cake Boxes",
+          "nameAr": "علب كيك",
+          "categoryId": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "علب كيك مقاسات مختلفة (10 علب) — Cake Boxes — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 27,
+      "id": "cde47ae9-af8f-49d2-899b-e69e5c33ca46",
+      "slug": "alb-hlwyat-shrqyh-(20-albh)",
+      "title": "علب حلويات شرقية (20 علبة)",
+      "description": "علب حلويات شرقية أنيقة بقسمة داخلية، مثالية للبقلاوة والمعمول والجلاش.",
+      "price": 100,
+      "priceAfterDiscount": null,
+      "stock": 35,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8",
+        "name": "Packaging",
+        "nameAr": "التغليف",
+        "slug": "packaging"
+      },
+      "subcategories": [
+        {
+          "id": "08451b97-b07d-42d4-be1c-9c1cc7fa924b",
+          "name": "Sweet Boxes",
+          "nameAr": "علب حلويات",
+          "categoryId": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "علب حلويات شرقية (20 علبة) — Sweet Boxes — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 28,
+      "id": "8a87bc45-6806-4d08-b3aa-8257c1003d6b",
+      "slug": "akyas-tghlyf-hlwyat-shfafh-(100-kys)",
+      "title": "أكياس تغليف حلويات شفافة (100 كيس)",
+      "description": "أكياس تغليف شفافة عالية الجودة مع رباط، مناسبة للكوكيز والمعمول والبسكوت.",
+      "price": 60,
+      "priceAfterDiscount": null,
+      "stock": 40,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8",
+        "name": "Packaging",
+        "nameAr": "التغليف",
+        "slug": "packaging"
+      },
+      "subcategories": [
+        {
+          "id": "20d3771e-9e9b-459d-813f-311911cb01ef",
+          "name": "Bags",
+          "nameAr": "أكياس",
+          "categoryId": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "أكياس تغليف حلويات شفافة (100 كيس) — Bags — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 29,
+      "id": "05665ed0-22e4-4896-917a-03d16758826e",
+      "slug": "astykrat-shkr-ydwyh-(50-astykr)",
+      "title": "استيكرات شكر يدوية (50 استيكر)",
+      "description": "استيكرات شكر بتصميمات يدوية أنيقة، دائرية 4 سم، تكتب عليها اسمك ورسالتك.",
+      "price": 40,
+      "priceAfterDiscount": null,
+      "stock": 45,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8",
+        "name": "Packaging",
+        "nameAr": "التغليف",
+        "slug": "packaging"
+      },
+      "subcategories": [
+        {
+          "id": "90ddafec-aa29-4bd9-b92d-7a0f1725c861",
+          "name": "Stickers",
+          "nameAr": "استيكرات",
+          "categoryId": "20a65dc1-05ee-45c0-b3a3-e2392290dcc8"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "استيكرات شكر يدوية (50 استيكر) — Stickers — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 30,
+      "id": "b82e46ce-1728-4619-bbc4-b50f6a7734d5",
+      "slug": "qmr-aldyn-shamy-asly-500-jram",
+      "title": "قمر الدين شامي أصلي 500 جرام",
+      "description": "قمر الدين شامي أصلي من المشمش البلدي، قطع سميكة بلون وطعم أصيل، مثالي للعصير والحلويات.",
+      "price": 120,
+      "priceAfterDiscount": null,
+      "stock": 28,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "9baa9a77-421e-482f-855a-da9a813e30b8",
+        "name": "Ramadan Products",
+        "nameAr": "منتجات رمضان",
+        "slug": "ramadan-products"
+      },
+      "subcategories": [
+        {
+          "id": "c022ff84-f768-4531-9d2f-86a0dd089641",
+          "name": "Qamar Al-Din",
+          "nameAr": "قمر الدين",
+          "categoryId": "9baa9a77-421e-482f-855a-da9a813e30b8"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "قمر الدين شامي أصلي 500 جرام — Qamar Al-Din — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 31,
+      "id": "e4a2301e-f53b-44ae-900c-c49ef9e346cc",
+      "slug": "tmr-sywy-fakhr-1-kylw",
+      "title": "تمر سيوي فاخر 1 كيلو",
+      "description": "تمر سيوي فاخر قوامه اللين وطعمه الكراميلي، الأشهر على مائدة الإفطار.",
+      "price": 180,
+      "priceAfterDiscount": null,
+      "stock": 30,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "9baa9a77-421e-482f-855a-da9a813e30b8",
+        "name": "Ramadan Products",
+        "nameAr": "منتجات رمضان",
+        "slug": "ramadan-products"
+      },
+      "subcategories": [
+        {
+          "id": "4a1d49e1-c4ff-424d-96cc-85c958e3aecf",
+          "name": "Dates",
+          "nameAr": "تمر",
+          "categoryId": "9baa9a77-421e-482f-855a-da9a813e30b8"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "تمر سيوي فاخر 1 كيلو — Dates — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 32,
+      "id": "76fa1aab-2c7d-445d-9edf-8022e597fc9d",
+      "slug": "tqm-thdhyr-knafh-wqtayf-(3-qta)",
+      "title": "طقم تحضير كنافة وقطايف (3 قطع)",
+      "description": "طقم 3 قطع لتحضير الكنافة والقطايف: صينية دائرية، شبكة، ومقلمة عجينة.",
+      "price": 210,
+      "priceAfterDiscount": null,
+      "stock": 15,
+      "sold": 0,
+      "ratingsAverage": 0,
+      "ratingsQuantity": 0,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "9baa9a77-421e-482f-855a-da9a813e30b8",
+        "name": "Ramadan Products",
+        "nameAr": "منتجات رمضان",
+        "slug": "ramadan-products"
+      },
+      "subcategories": [
+        {
+          "id": "87a311d6-a0fa-4a0d-97b9-61ddfba2ee69",
+          "name": "Kunafa & Qatayef Supplies",
+          "nameAr": "مستلزمات الكنافة والقطايف",
+          "categoryId": "9baa9a77-421e-482f-855a-da9a813e30b8"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "طقم تحضير كنافة وقطايف (3 قطع) — Kunafa & Qatayef Supplies — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    },
+    {
+      "index": 33,
+      "id": "0fbb41f0-c759-4b02-824c-fe3f03b308b2",
+      "slug": "shwkwlath-hwlndyh-daknh-llthdhyr",
+      "title": "شوكولاتة هولندية داكنة للتحضير",
+      "description": "شوكولاتة هولندية داكنة عالية الجودة مناسبة لتحضير الحلويات والتغطية والجانوز، تذوب بسهولة ولا تتجمد بالتلاجة.",
+      "price": 85,
+      "priceAfterDiscount": null,
+      "stock": 40,
+      "sold": 0,
+      "ratingsAverage": 3,
+      "ratingsQuantity": 1,
+      "colors": [],
+      "imageCover": null,
+      "images": [],
+      "hasBackendImage": false,
+      "category": {
+        "id": "87bf4071-0edf-4867-871e-6eebb935326f",
+        "name": "Baking Ingredients",
+        "nameAr": "خامات الحلويات",
+        "slug": "baking-ingredients"
+      },
+      "subcategories": [
+        {
+          "id": "13df0efd-73d1-4bd1-b3b2-673d5cc71f3a",
+          "name": "Chocolate",
+          "nameAr": "شوكولاتة",
+          "categoryId": "87bf4071-0edf-4867-871e-6eebb935326f"
+        }
+      ],
+      "brand": null,
+      "createdAt": "2026-11-16T14:32:21.410Z",
+      "stitchImagePromptHint": "شوكولاتة هولندية داكنة للتحضير — Chocolate — photorealistic studio product photo on warm neutral background, Arabic e-commerce bakery supply store"
+    }
+  ]
+}

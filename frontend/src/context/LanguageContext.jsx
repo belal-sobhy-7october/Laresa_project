@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { translations, getTranslation } from '../i18n/translations';
+import { getTranslation } from '../i18n/translations';
 
 const STORAGE_KEY = 'laresa_lang';
 

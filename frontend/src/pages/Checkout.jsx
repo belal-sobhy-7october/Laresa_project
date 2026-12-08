@@ -6,6 +6,7 @@ import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
 import usePageTitle from '../hooks/usePageTitle';
 import ProtectedRoute from '../components/ProtectedRoute';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 const PHONE_REGEX = /^[\d\s\-+]{8,20}$/;
 
@@ -14,7 +15,7 @@ function CheckoutContent() {
   usePageTitle(t('checkout.title'));
 
   const navigate = useNavigate();
-  const { cart, cartTotal, clearCart } = useCart();
+  const { cart, cartTotal, clearCart, loading: cartLoading } = useCart();
   const toast = useToast();
   const [addresses, setAddresses] = useState([]);
   const [selectedAddress, setSelectedAddress] = useState(null);
@@ -30,13 +31,14 @@ function CheckoutContent() {
       setAddresses(Array.isArray(list) ? list : []);
       if (list.length && !useCustom) setSelectedAddress(list[0]._id);
     }).catch(() => setAddresses([]));
-  }, []);
+  }, [useCustom]);
 
   useEffect(() => {
+    if (cartLoading) return;
     if (!cart?.cartItems?.length) {
-      navigate('/cart');
+      navigate('/cart', { replace: true });
     }
-  }, [cart, navigate]);
+  }, [cart, cartLoading, navigate]);
 
   const validate = () => {
     const err = {};
@@ -68,7 +70,7 @@ function CheckoutContent() {
     setSubmitting(true);
     try {
       await endpoints.orders.create(cart._id, { shippingAddress });
-      clearCart();
+      await clearCart();
       toast.show(t('common.orderSuccess'));
       navigate('/orders', { state: { message: t('orders.orderSuccess') } });
     } catch (err) {
@@ -80,6 +82,7 @@ function CheckoutContent() {
     }
   };
 
+  if (cartLoading) return <LoadingSpinner className="min-h-[60vh]" />;
   if (!cart?.cartItems?.length) return null;
 
   return (

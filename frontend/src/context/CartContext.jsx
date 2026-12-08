@@ -20,7 +20,7 @@ export function CartProvider({ children }) {
     try {
       const { data } = await endpoints.cart.get();
       setCart(data.data);
-    } catch (err) {
+    } catch {
       setCart(null);
     } finally {
       setLoading(false);

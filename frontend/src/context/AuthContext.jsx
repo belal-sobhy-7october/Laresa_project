@@ -1,31 +1,25 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { api, endpoints } from '../api/axios';
+import { endpoints } from '../api/axios';
 
 const AuthContext = createContext(null);
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  const loadUser = () => {
+const readStoredUser = () => {
+  try {
     const saved = localStorage.getItem('laresa_user');
-    if (saved) {
-      try {
-        setUser(JSON.parse(saved));
-      } catch (_) {
-        setUser(null);
-      }
-    } else {
-      // Storage was wiped (e.g. 401 interceptor) — clear in-memory user too
-      setUser(null);
-    }
-    setLoading(false);
-  };
+    return saved ? JSON.parse(saved) : null;
+  } catch {
+    return null;
+  }
+};
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(readStoredUser);
+  // User is read synchronously from localStorage, so auth is never "loading".
+  const loading = false;
 
   useEffect(() => {
-    loadUser();
-    // 'storage' fires in other tabs; 'laresa-auth-changed' fires in this tab
-    const onAuthChange = () => loadUser();
+    // 'storage' fires in other tabs; 'laresa-auth-changed' fires in this tab.
+    const onAuthChange = () => setUser(readStoredUser());
     window.addEventListener('storage', onAuthChange);
     window.addEventListener('laresa-auth-changed', onAuthChange);
     return () => {
@@ -67,7 +61,7 @@ export function AuthProvider({ children }) {
       const userData = data.data;
       localStorage.setItem('laresa_user', JSON.stringify(userData));
       setUser(userData);
-    } catch (_) {
+    } catch {
       logout();
     }
   };
