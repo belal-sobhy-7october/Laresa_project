@@ -256,7 +256,7 @@ const timed = async (fn) => {
   ok('sold incremented by 2', (await req('GET', `/products/${productId}`)).json.data.sold >= 2);
 
   r = await req('GET', '/cart', { token: buyerToken });
-  ok('cart cleared after order', r.status === 404, `got ${r.status}`);
+  ok('cart cleared after order', r.status === 200 && r.json?.data === null && r.json?.numOfCartItems === 0, `got ${r.status}`);
 
   r = await req('GET', '/orders', { token: buyerToken });
   ok('buyer sees own orders only', r.status === 200 && r.json.results === 1 && r.json.data[0]._id === orderId);

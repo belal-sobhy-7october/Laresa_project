@@ -45,10 +45,9 @@ exports.addProductToCart = asyncHandler(async (req, res, next) => {
 exports.getLoggedUserCart = asyncHandler(async (req, res, next) => {
   const cart = await Cart.findByUser(req.user._id);
 
+  // A user without a cart simply has an empty cart — not an error.
   if (!cart) {
-    return next(
-      new ApiError(`There is no cart for this user id : ${req.user._id}`, 404)
-    );
+    return res.status(200).json({ status: 'success', numOfCartItems: 0, data: null });
   }
 
   res.status(200).json({

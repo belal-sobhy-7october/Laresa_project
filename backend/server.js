@@ -30,8 +30,22 @@ const app = express();
 app.use(helmet({ contentSecurityPolicy: false }));
 
 // Enable other domains to access your application
-app.use(cors());
-app.options('*', cors());
+// CORS: restrict to the storefront origin(s) when CORS_ORIGINS is set
+// (comma-separated). Without it, every origin is allowed (local development).
+const allowedOrigins = (process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+const corsOptions = allowedOrigins.length
+  ? {
+      origin: (origin, cb) => {
+        if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+        return cb(new ApiError(`Origin not allowed by CORS: ${origin}`, 403));
+      },
+    }
+  : {};
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 // compress all responses
 app.use(compression());
@@ -86,8 +100,8 @@ app.get('/', (req, res) => {
     <body style="font-family: sans-serif; padding: 2rem; text-align: center; background: #faf8f5;">
       <h1>🍰 Laresa API</h1>
       <p>هذا هو الباك اند (API) فقط. الواجهة الأمامية للموقع على:</p>
-      <p><a href="http://localhost:5173" style="color: #8b6914; font-weight: bold;">http://localhost:5173</a> (الواجهة)</p>
-      <p style="color: #666;">شغّل الفرونت من مجلد <code>laresa-frontend</code> بأمر: <code>npm run dev</code></p>
+      <p><a href="${process.env.FRONTEND_URL || 'http://localhost:5173'}" style="color: #8b6914; font-weight: bold;">${process.env.FRONTEND_URL || 'http://localhost:5173'}</a> (الواجهة)</p>
+      <p style="color: #666;">شغّل الفرونت من مجلد <code>frontend</code> بأمر: <code>npm run dev</code></p>
     </body>
     </html>
   `);
@@ -97,13 +111,13 @@ app.get('/', (req, res) => {
 mountRoutes(app);
 
 app.all('*', (req, res, next) => {
-  next(new ApiError(`Can't find this route: ${req.originalUrl}`, 400));
+  next(new ApiError(`Can't find this route: ${req.originalUrl}`, 404));
 });
 
 // Global error handling middleware for express
 app.use(globalError);
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 8000;
 const server = app.listen(PORT, () => {
   console.log(`App running running on port ${PORT}`);
 });
