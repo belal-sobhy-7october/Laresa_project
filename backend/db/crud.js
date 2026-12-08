@@ -66,7 +66,8 @@ const buildOrder = (config, sortParam) => {
     .map((part) => {
       const desc = part.startsWith('-');
       const key = desc ? part.slice(1) : part;
-      const snake = config.sortColumns?.includes(key) ? config.columns[key] : null;
+      const TIMESTAMPS = { createdAt: 'created_at', updatedAt: 'updated_at' };
+      const snake = config.sortColumns?.includes(key) ? (config.columns[key] || TIMESTAMPS[key]) : null;
       if (!snake) throw new ApiError(`Cannot sort by "${key}"`, 400);
       return `${snake} ${desc ? 'DESC' : 'ASC'}`;
     });

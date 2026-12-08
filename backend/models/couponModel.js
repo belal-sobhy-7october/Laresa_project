@@ -38,10 +38,10 @@ const Coupon = {
     return crud.deleteById.call(crud, id);
   },
 
-  /** Valid (non-expired) coupon by exact name. */
+  /** Valid (non-expired) coupon by name (case-insensitive, so "ramadan25" matches "RAMADAN25"). */
   async findValidByName(name) {
     const { rows } = await query(
-      `SELECT * FROM coupons WHERE name = $1 AND expire > NOW()`,
+      `SELECT * FROM coupons WHERE UPPER(name) = UPPER($1) AND expire > NOW() ORDER BY created_at DESC LIMIT 1`,
       [name]
     );
     return rows[0] ? mapCoupon(rows[0]) : null;
