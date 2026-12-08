@@ -150,12 +150,16 @@ exports.checkoutSession = asyncHandler(async (req, res, next) => {
       new ApiError(`There is no such cart with id ${req.params.cartId}`, 404)
     );
   }
+  if (!cart.cartItems.length) {
+    return next(new ApiError('Cart is empty', 400));
+  }
 
   // 2) Get order price depend on cart price "Check if coupon apply"
   const cartPrice = cart.totalPriceAfterDiscount ?? cart.totalCartPrice;
   const totalOrderPrice = cartPrice + taxPrice + shippingPrice;
 
   // 3) Create stripe checkout session
+  const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/+$/, '');
   const session = await getStripe().checkout.sessions.create({
     line_items: [
       {
@@ -168,8 +172,9 @@ exports.checkoutSession = asyncHandler(async (req, res, next) => {
       },
     ],
     mode: 'payment',
-    success_url: `${req.protocol}://${req.get('host')}/orders`,
-    cancel_url: `${req.protocol}://${req.get('host')}/cart`,
+    // Stripe must send the customer back to the storefront, not to the API host.
+    success_url: `${frontendUrl}/orders`,
+    cancel_url: `${frontendUrl}/cart`,
     customer_email: req.user.email,
     client_reference_id: req.params.cartId,
     metadata: {

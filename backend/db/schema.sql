@@ -136,21 +136,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-DO $$
-DECLARE
-  t TEXT;
-BEGIN
-  FOR t IN
-    SELECT table_name FROM information_schema.columns
-    WHERE table_schema = 'public' AND column_name = 'updated_at'
-      AND table_name IN ('users','categories','brands','subcategories','products','reviews','carts','coupons','orders')
-  LOOP
-    EXECUTE format('DROP TRIGGER IF EXISTS trg_%I_updated_at ON %I', t, t);
-    EXECUTE format('CREATE TRIGGER trg_%I_updated_at BEFORE UPDATE ON %I
-                    FOR EACH ROW EXECUTE FUNCTION set_updated_at()', t, t);
-  END LOOP;
-END;
-$$;
 
 CREATE OR REPLACE FUNCTION sync_product_ratings() RETURNS trigger AS $$
 DECLARE
@@ -264,3 +249,23 @@ CREATE TABLE IF NOT EXISTS order_items (
 );
 
 CREATE INDEX IF NOT EXISTS order_items_order_idx ON order_items (order_id);
+
+-- =============================================================
+-- updated_at triggers (after every table exists, so carts/coupons/orders
+-- get theirs on the very first migrate too)
+-- =============================================================
+DO $$
+DECLARE
+  t TEXT;
+BEGIN
+  FOR t IN
+    SELECT table_name FROM information_schema.columns
+    WHERE table_schema = 'public' AND column_name = 'updated_at'
+      AND table_name IN ('users','categories','brands','subcategories','products','reviews','carts','coupons','orders')
+  LOOP
+    EXECUTE format('DROP TRIGGER IF EXISTS trg_%I_updated_at ON %I', t, t);
+    EXECUTE format('CREATE TRIGGER trg_%I_updated_at BEFORE UPDATE ON %I
+                    FOR EACH ROW EXECUTE FUNCTION set_updated_at()', t, t);
+  END LOOP;
+END;
+$$;

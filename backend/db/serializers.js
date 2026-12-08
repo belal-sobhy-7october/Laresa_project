@@ -4,7 +4,7 @@
  */
 const { query } = require('./pool');
 
-const BASE = () => process.env.BASE_URL || `http://localhost:${process.env.PORT || 5000}`;
+const BASE = () => process.env.BASE_URL || `http://localhost:${process.env.PORT || 8000}`;
 
 const brandImage = (file) => (file ? `${BASE()}/brands/${file}` : null);
 const categoryImage = (file) => (file ? `${BASE()}/categories/${file}` : null);
