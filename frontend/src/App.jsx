@@ -22,6 +22,13 @@ import AdminLayout from './components/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminCategories from './pages/admin/AdminCategories';
 import AdminProducts from './pages/admin/AdminProducts';
+import AdminOrders from './pages/admin/AdminOrders';
+import AdminUsers from './pages/admin/AdminUsers';
+import AdminCoupons from './pages/admin/AdminCoupons';
+import AdminBrands from './pages/admin/AdminBrands';
+import AdminSubcategories from './pages/admin/AdminSubcategories';
+import AdminNotFound from './pages/admin/AdminNotFound';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
@@ -45,11 +52,18 @@ export default function App() {
           <Route path="orders/:id" element={<OrderDetail />} />
           <Route path="wishlist" element={<Wishlist />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
           <Route index element={<AdminDashboard />} />
           <Route path="categories" element={<AdminCategories />} />
           <Route path="products" element={<AdminProducts />} />
+          <Route path="subcategories" element={<AdminSubcategories />} />
+          <Route path="brands" element={<AdminBrands />} />
+          <Route path="orders" element={<AdminOrders />} />
+          <Route path="coupons" element={<AdminCoupons />} />
+          <Route path="users" element={<AdminUsers />} />
+          <Route path="*" element={<AdminNotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

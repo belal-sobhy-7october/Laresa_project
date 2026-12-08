@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, FolderTree, Package, LogOut } from 'lucide-react';
+import { LayoutDashboard, FolderTree, Layers, Package, Tag, ShoppingBag, Ticket, Users, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function AdminLayout() {
@@ -20,15 +20,30 @@ export default function AdminLayout() {
         <div className="p-4 border-b border-white/10">
           <Link to="/admin" className="font-display text-xl font-semibold">لوحة الأدمن</Link>
         </div>
-        <nav className="p-3 flex-1 space-y-1">
+        <nav className="p-3 flex-1 space-y-1" aria-label="قائمة لوحة التحكم">
           <NavLink to="/admin" end className={navClass}>
             <LayoutDashboard className="w-5 h-5" /> الرئيسية
           </NavLink>
           <NavLink to="/admin/categories" className={navClass}>
             <FolderTree className="w-5 h-5" /> التصنيفات
           </NavLink>
+          <NavLink to="/admin/orders" className={navClass}>
+            <ShoppingBag className="w-5 h-5" aria-hidden="true" /> الطلبات
+          </NavLink>
           <NavLink to="/admin/products" className={navClass}>
-            <Package className="w-5 h-5" /> المنتجات
+            <Package className="w-5 h-5" aria-hidden="true" /> المنتجات
+          </NavLink>
+          <NavLink to="/admin/subcategories" className={navClass}>
+            <Layers className="w-5 h-5" aria-hidden="true" /> التصنيفات الفرعية
+          </NavLink>
+          <NavLink to="/admin/brands" className={navClass}>
+            <Tag className="w-5 h-5" aria-hidden="true" /> البراندات
+          </NavLink>
+          <NavLink to="/admin/coupons" className={navClass}>
+            <Ticket className="w-5 h-5" aria-hidden="true" /> الكوبونات
+          </NavLink>
+          <NavLink to="/admin/users" className={navClass}>
+            <Users className="w-5 h-5" aria-hidden="true" /> المستخدمين
           </NavLink>
         </nav>
         <div className="p-3 border-t border-white/10">

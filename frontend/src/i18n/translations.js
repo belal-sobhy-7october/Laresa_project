@@ -1,6 +1,12 @@
 export const translations = {
   ar: {
     dir: 'rtl',
+    notFound: {
+      title: 'الصفحة غير موجودة',
+      message: 'الصفحة اللي بتدور عليها مش موجودة أو اتنقلت.',
+      backHome: 'العودة للرئيسية',
+      browseProducts: 'تصفح المنتجات',
+    },
     nav: {
       home: 'الرئيسية',
       categories: 'التصنيفات',
@@ -231,6 +237,12 @@ export const translations = {
   },
   en: {
     dir: 'ltr',
+    notFound: {
+      title: 'Page not found',
+      message: "The page you're looking for doesn't exist or has moved.",
+      backHome: 'Back to home',
+      browseProducts: 'Browse products',
+    },
     nav: {
       home: 'Home',
       categories: 'Categories',

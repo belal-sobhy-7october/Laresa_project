@@ -45,6 +45,27 @@ export const endpoints = {
   subcategories: {
     list: (params) => api.get('/subcategories', { params }),
     get: (id) => api.get(`/subcategories/${id}`),
+    create: (data) => api.post('/subcategories', data),
+    update: (id, data) => api.put(`/subcategories/${id}`, data),
+    delete: (id) => api.delete(`/subcategories/${id}`),
+  },
+  brands: {
+    list: (params) => api.get('/brands', { params }),
+    create: (data) => api.post('/brands', data),
+    update: (id, data) => api.put(`/brands/${id}`, data),
+    delete: (id) => api.delete(`/brands/${id}`),
+  },
+  coupons: {
+    list: (params) => api.get('/coupons', { params }),
+    create: (data) => api.post('/coupons', data),
+    update: (id, data) => api.put(`/coupons/${id}`, data),
+    delete: (id) => api.delete(`/coupons/${id}`),
+  },
+  adminUsers: {
+    list: (params) => api.get('/users', { params }),
+    create: (data) => api.post('/users', data),
+    update: (id, data) => api.put(`/users/${id}`, data),
+    delete: (id) => api.delete(`/users/${id}`),
   },
   products: {
     list: (params) => api.get('/products', { params }),
@@ -79,8 +100,10 @@ export const endpoints = {
     applyCoupon: (coupon) => api.put('/cart/applyCoupon', { coupon }),
   },
   orders: {
-    list: () => api.get('/orders'),
+    list: (params) => api.get('/orders', { params }),
     get: (id) => api.get(`/orders/${id}`),
+    markPaid: (id) => api.put(`/orders/${id}/pay`),
+    markDelivered: (id) => api.put(`/orders/${id}/deliver`),
     create: (cartId, data) => api.post(`/orders/${cartId}`, data),
     checkoutSession: (cartId) => api.get(`/orders/checkout-session/${cartId}`),
   },
