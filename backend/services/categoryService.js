@@ -1,4 +1,5 @@
 const sharp = require('sharp');
+const { saveImage } = require('../utils/imageStorage');
 const { v4: uuidv4 } = require('uuid');
 const asyncHandler = require('express-async-handler');
 
@@ -14,14 +15,15 @@ exports.resizeImage = asyncHandler(async (req, res, next) => {
   const filename = `category-${uuidv4()}-${Date.now()}.jpeg`;
 
   if (req.file) {
-    await sharp(req.file.buffer)
+    const stored = await sharp(req.file.buffer)
       .resize(600, 600)
       .toFormat('jpeg')
       .jpeg({ quality: 95 })
-      .toFile(`uploads/categories/${filename}`);
+      .toBuffer()
+      .then((buf) => saveImage(buf, 'categories', filename));
 
     // Save image into our db
-    req.body.image = filename;
+    req.body.image = stored;
   }
 
   next();

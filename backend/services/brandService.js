@@ -1,6 +1,7 @@
 const asyncHandler = require('express-async-handler');
 const { v4: uuidv4 } = require('uuid');
 const sharp = require('sharp');
+const { saveImage } = require('../utils/imageStorage');
 const ApiError = require('../utils/apiError');
 
 const factory = require('./handlersFactory');
@@ -16,14 +17,15 @@ exports.resizeImage = asyncHandler(async (req, res, next) => {
 
   if (req.file) {
     // Guard: the original code crashed here when no file was sent
-    await sharp(req.file.buffer)
+    const stored = await sharp(req.file.buffer)
       .resize(600, 600)
       .toFormat('jpeg')
       .jpeg({ quality: 95 })
-      .toFile(`uploads/brands/${filename}`);
+      .toBuffer()
+      .then((buf) => saveImage(buf, 'brands', filename));
 
     // Save image into our db
-    req.body.image = filename;
+    req.body.image = stored;
   }
 
   next();

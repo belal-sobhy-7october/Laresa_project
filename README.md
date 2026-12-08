@@ -58,6 +58,11 @@ cd frontend && npm run lint && npm run build
 | `RATE_LIMIT_MAX` | عدد الطلبات لكل IP كل 15 دقيقة |
 | `EMAIL_*` | إيميل استرجاع الباسورد |
 | `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET` | الدفع بالفيزا (اختياري) |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | رفع الصور على Supabase Storage (لازم على Vercel) |
+
+## الرفع على Vercel
+
+خطوة بخطوة في [`DEPLOY_VERCEL.md`](DEPLOY_VERCEL.md): مشروعين (الـ API من `backend/` والموقع من `frontend/`) + Supabase للداتا والصور.
 
 ## قبل النشر (Production)
 - `NODE_ENV=production` و `JWT_SECRET_KEY` عشوائي وطويل.

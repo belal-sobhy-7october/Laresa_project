@@ -1,6 +1,7 @@
 const asyncHandler = require('express-async-handler');
 const { v4: uuidv4 } = require('uuid');
 const sharp = require('sharp');
+const { saveImage } = require('../utils/imageStorage');
 const bcrypt = require('bcryptjs');
 const slugify = require('slugify');
 
@@ -18,14 +19,15 @@ exports.resizeImage = asyncHandler(async (req, res, next) => {
   const filename = `user-${uuidv4()}-${Date.now()}.jpeg`;
 
   if (req.file) {
-    await sharp(req.file.buffer)
+    const stored = await sharp(req.file.buffer)
       .resize(600, 600)
       .toFormat('jpeg')
       .jpeg({ quality: 95 })
-      .toFile(`uploads/users/${filename}`);
+      .toBuffer()
+      .then((buf) => saveImage(buf, 'users', filename));
 
     // Save image into our db
-    req.body.profileImg = filename;
+    req.body.profileImg = stored;
   }
 
   next();

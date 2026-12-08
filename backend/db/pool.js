@@ -14,6 +14,7 @@ const connect = () => {
   const cs = resolveConnectionString();
   if (!cs) {
     console.error('Database Error: DATABASE_URL is missing in config.env');
+    if (process.env.VERCEL) throw new Error('DATABASE_URL is not set');
     process.exit(1);
   }
 
@@ -21,7 +22,9 @@ const connect = () => {
 
   pool = new Pool({
     connectionString: cs,
-    max: 10,
+    // Serverless functions each hold their own pool: keep it small there and
+    // point DATABASE_URL at Supabase's transaction pooler (port 6543).
+    max: Number(process.env.PG_POOL_MAX) || (process.env.VERCEL ? 3 : 10),
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 15_000,
     // Supabase requires SSL; local postgres does not.

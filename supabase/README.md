@@ -6,6 +6,7 @@
 |---|---|
 | `migrations/20261208000100_init_schema.sql` | كل الجداول والـ indexes والـ triggers (نسخة من `backend/db/schema.sql` متظبطة لسوبابيز: `pg_trgm` في schema `extensions` والـ functions بـ `search_path` ثابت). |
 | `migrations/20261208000200_enable_rls.sql` | تفعيل RLS على كل الـ 14 جدول ومنع `anon` و`authenticated` من أي وصول مباشر. الباك إند مش بيتأثر لأنه بيتصل كـ `postgres` (صاحب الجداول). |
+| `migrations/20261208000300_storage_bucket.sql` | bucket عام اسمه `uploads` للصور (الكتابة بالـ service key من الباك إند بس). |
 | `seed.sql` | 7 تصنيفات + 35 تصنيف فرعي + 33 منتج. آمن يتشغل أكتر من مرة. |
 
 > الأدمن مش موجود في الـ seed عشان مفيش باسورد متشفر يتحط في git. اعمله بـ `cd backend && npm run seed:admin` وغيّر الباسورد بعدها.
@@ -15,7 +16,8 @@
 **أ) من لوحة سوبابيز (الأسهل):** SQL Editor ← الصق الملفات بالترتيب ده وشغّلها:
 1. `migrations/20261208000100_init_schema.sql`
 2. `migrations/20261208000200_enable_rls.sql`
-3. `seed.sql`
+3. `migrations/20261208000300_storage_bucket.sql`
+4. `seed.sql`
 
 **ب) بالـ Supabase CLI:**
 ```bash
@@ -33,5 +35,5 @@ DATABASE_URL=postgresql://postgres.<PROJECT_REF>:<PASSWORD>@aws-0-<REGION>.poole
 ## اتختبر إزاي
 الملفات اتطبّقت على PostgreSQL 16 فاضي فيه رولز `anon`/`authenticated` زي سوبابيز، مرتين ورا بعض (idempotent)، وبعدين الباك إند اشتغل عليها و`backend/tests/smokeTest.js` عدّى **114/114**. ورول `anon` اترفض لما حاول يقرا `users`.
 
-## ملاحظة عن الصور
-رفع الصور لسه على ديسك السيرفر (`backend/uploads`). لو الاستضافة مش بتحفظ الملفات (Render/Railway المجاني مثلاً) الصور هتتمسح مع كل deploy؛ الحل بعد التسليم هو Supabase Storage.
+## الصور
+لو `SUPABASE_URL` و `SUPABASE_SERVICE_ROLE_KEY` متحطين في إعدادات الباك إند، الصور بتترفع على bucket `uploads` وبيتحفظ رابطها في الداتا بيز. من غيرهم بتتحفظ في `backend/uploads` (للتطوير بس).
