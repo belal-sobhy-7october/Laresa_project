@@ -29,6 +29,7 @@ import AdminBrands from './pages/admin/AdminBrands';
 import AdminSubcategories from './pages/admin/AdminSubcategories';
 import AdminNotFound from './pages/admin/AdminNotFound';
 import NotFound from './pages/NotFound';
+import ImageCredits from './pages/ImageCredits';
 
 export default function App() {
   return (
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="orders/:id" element={<OrderDetail />} />
           <Route path="wishlist" element={<Wishlist />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="image-credits" element={<ImageCredits />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
