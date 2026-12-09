@@ -132,6 +132,8 @@ export default function Layout() {
 
           <div className="pt-6 border-t border-outline-variant/20 text-center font-body-sm text-body-sm text-outline-variant">
             © {new Date().getFullYear()} Laresa. {t('footer.rights')}
+            {' · '}
+            <Link to="/image-credits" className="hover:text-secondary-fixed transition-colors">{locale === 'ar' ? 'حقوق الصور' : 'Image credits'}</Link>
           </div>
         </div>
       </footer>
