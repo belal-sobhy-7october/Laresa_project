@@ -1,75 +1,193 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+/* Self-hosted fonts (no third-party font CDN at runtime). */
+@import '@fontsource-variable/readex-pro/index.css';
+@import '@fontsource/ibm-plex-sans-arabic/300.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource/cormorant-garamond/600-italic.css';
+@import '@fontsource/aref-ruqaa/700.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --header-h: 72px;
+    color-scheme: light;
+  }
   html {
-    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
   }
   body {
-    @apply font-body text-on-surface antialiased;
+    @apply bg-cream-100 font-sans text-ink antialiased;
+    font-feature-settings: 'kern';
   }
-  /* Focus for accessibility - visible ring, smooth transition */
-  button:focus-visible,
-  a:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible {
-    @apply outline-none ring-2 ring-primary ring-offset-2 transition-shadow duration-200;
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    font-weight: 500;
   }
-  /* Smooth transitions for interactive elements */
-  button, a, [role="button"] {
-    @apply transition-colors duration-200;
+  ::selection {
+    @apply bg-gold-200 text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.gold.500');
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: none;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+  /* Numbers read better as Latin digits inside Arabic text. */
+  .num {
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
   }
 }
 
-/* RTL-friendly spacing for inline elements */
-[dir="rtl"] .inline-flex {
-  direction: rtl;
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-10;
+  }
+
+  /* Buttons ------------------------------------------------------------ */
+  .btn {
+    @apply relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full
+      font-medium transition-all duration-300 ease-out-expo
+      disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
+  }
+  .btn-sm { @apply h-9 px-4 text-sm; }
+  .btn-md { @apply h-11 px-6 text-[15px]; }
+  .btn-lg { @apply h-14 px-8 text-base; }
+  .btn-primary {
+    @apply bg-ink text-cream-50 shadow-[0_10px_30px_-14px_rgba(30,21,16,0.8)] hover:bg-ink-700;
+  }
+  .btn-gold {
+    @apply bg-gold-500 text-white shadow-gold hover:bg-gold-600;
+  }
+  .btn-outline {
+    @apply border border-ink/15 bg-white/60 text-ink backdrop-blur hover:border-ink/40 hover:bg-white;
+  }
+  .btn-ghost {
+    @apply text-ink hover:bg-ink/5;
+  }
+  .btn-light {
+    @apply bg-cream-50 text-ink hover:bg-white;
+  }
+  .btn-glass {
+    @apply border border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20;
+  }
+  .icon-btn {
+    @apply relative inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors duration-200
+      hover:bg-ink/5 active:scale-95;
+  }
+
+  /* Form controls ------------------------------------------------------ */
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink-600;
+  }
+  .field {
+    @apply block h-12 w-full rounded-2xl border border-line bg-white px-4 text-[15px] text-ink
+      placeholder:text-ink-300 transition-[border-color,box-shadow] duration-200
+      hover:border-line-strong focus:border-gold-400 focus:shadow-[0_0_0_4px_rgba(199,155,88,0.18)];
+  }
+  textarea.field {
+    @apply h-auto py-3;
+  }
+  .field-error {
+    @apply border-berry-500/70 focus:border-berry-500 focus:shadow-[0_0_0_4px_rgba(161,61,58,0.12)];
+  }
+  .field-hint {
+    @apply mt-1.5 text-xs text-ink-400;
+  }
+  .field-msg {
+    @apply mt-1.5 flex items-center gap-1 text-xs font-medium text-berry-500;
+  }
+
+  /* Surfaces ----------------------------------------------------------- */
+  .card {
+    @apply rounded-3xl border border-line-soft bg-white shadow-card;
+  }
+  .panel {
+    @apply rounded-3xl border border-line-soft bg-cream-50;
+  }
+  .chip {
+    @apply inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white px-4 text-sm text-ink-600
+      transition-colors duration-200 hover:border-ink/30 hover:text-ink;
+  }
+  .chip-active {
+    @apply border-ink bg-ink text-cream-50 hover:border-ink hover:text-cream-50;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-600;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none;
+  }
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 font-medium text-ink;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+  [dir='rtl'] .link-underline {
+    background-position: 100% 100%;
+  }
+
+  .skeleton {
+    @apply rounded-2xl bg-[length:200%_100%] animate-shimmer;
+    background-image: linear-gradient(90deg, #f1e9de 0%, #f8f3ec 50%, #f1e9de 100%);
+  }
+
+  /* Decorative ---------------------------------------------------------- */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  }
+  .divider-ornament {
+    @apply flex items-center gap-4 text-gold-400;
+  }
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    @apply h-px flex-1 bg-gradient-to-l from-transparent via-gold-300/70 to-transparent;
+  }
 }
 
-/* Toast - positioned center bottom, fade in */
-.animate-fade-in {
-  animation: toastFadeIn 0.3s ease-out forwards;
-}
-@keyframes toastFadeIn {
-  from { opacity: 0; transform: translate(-50%, 12px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
-}
-
-/* Skeleton shimmer for loading states */
-.skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    theme('colors.surface-container-low / 0.4') 0%,
-    theme('colors.surface-container-low / 0.7') 50%,
-    theme('colors.surface-container-low / 0.4') 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s ease-in-out infinite;
-}
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .flip-rtl { transform: scaleX(1); }
+  [dir='rtl'] .flip-rtl { transform: scaleX(-1); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
 }
 
-/* Material Symbols Outlined font variation support */
-.material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
-  font-weight: normal;
-  font-style: normal;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-  direction: ltr;
-  -webkit-font-feature-settings: 'liga';
-  -webkit-font-smoothing: antialiased;
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

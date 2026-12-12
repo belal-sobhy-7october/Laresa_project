@@ -1,22 +1,31 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-import { LanguageProvider } from './context/LanguageContext'
-import { AuthProvider } from './context/AuthContext'
-import { CartProvider } from './context/CartContext'
-import { ToastProvider } from './context/ToastContext'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import './index.css';
+import App from './App.jsx';
+import { LanguageProvider } from './context/LanguageContext';
+import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
+import { CartProvider } from './context/CartContext';
+import { WishlistProvider } from './context/WishlistContext';
+import { UIProvider } from './context/UIContext';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <LanguageProvider>
-      <AuthProvider>
-        <CartProvider>
+    <BrowserRouter>
+      <LanguageProvider>
+        <AuthProvider>
           <ToastProvider>
-            <App />
+            <CartProvider>
+              <WishlistProvider>
+                <UIProvider>
+                  <App />
+                </UIProvider>
+              </WishlistProvider>
+            </CartProvider>
           </ToastProvider>
-        </CartProvider>
-      </AuthProvider>
-    </LanguageProvider>
-  </StrictMode>,
-)
+        </AuthProvider>
+      </LanguageProvider>
+    </BrowserRouter>
+  </StrictMode>
+);
