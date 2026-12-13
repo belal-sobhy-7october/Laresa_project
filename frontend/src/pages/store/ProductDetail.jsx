@@ -512,11 +512,22 @@ function ProductView({ product, onReviewed }) {
 
   // Mobile sticky bar shows once the main add-to-cart row scrolls away.
   useEffect(() => {
-    const node = atcRef.current;
-    if (!node || !('IntersectionObserver' in window)) return undefined;
-    const io = new IntersectionObserver(([e]) => setBarVisible(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
-    io.observe(node);
-    return () => io.disconnect();
+    let frame = 0;
+    const check = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const node = atcRef.current;
+        setBarVisible(!!node && node.getBoundingClientRect().bottom < 0);
+      });
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
   }, []);
 
   const catId = product.category?._id;
