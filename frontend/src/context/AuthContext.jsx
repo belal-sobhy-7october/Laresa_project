@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, startTransition, useCallback, useContext, useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { endpoints } from '../api/axios';
 
 const AuthContext = createContext(null);
@@ -53,6 +54,15 @@ export function AuthProvider({ children }) {
     window.dispatchEvent(new Event('laresa-auth-changed'));
   };
 
+  /** Store fresh user data (and a new token, e.g. after a password change). */
+  const updateUser = (userData, token) => {
+    if (token) localStorage.setItem('laresa_token', token);
+    if (userData) {
+      localStorage.setItem('laresa_user', JSON.stringify(userData));
+      setUser(userData);
+    }
+  };
+
   const refreshUser = async () => {
     const token = localStorage.getItem('laresa_token');
     if (!token) return;
@@ -67,7 +77,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, signup, logout, refreshUser, isLoggedIn: !!user }}>
+    <AuthContext.Provider value={{ user, loading, login, signup, logout, refreshUser, updateUser, isLoggedIn: !!user }}>
       {children}
     </AuthContext.Provider>
   );
@@ -77,4 +87,19 @@ export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth must be used within AuthProvider');
   return ctx;
+}
+
+/**
+ * Sign out and go home in one transition, so protected pages don't
+ * bounce to the sign-in screen on the way out.
+ */
+export function useSignOut() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  return useCallback(() => {
+    startTransition(() => {
+      navigate('/', { replace: true });
+      logout();
+    });
+  }, [logout, navigate]);
 }

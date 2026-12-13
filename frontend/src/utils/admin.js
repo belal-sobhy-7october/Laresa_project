@@ -37,14 +37,14 @@ export function apiErrorMessage(err, fallback = 'حدث خطأ. جرّب مرة 
 export function formatPrice(value) {
   const n = Number(value);
   if (!Number.isFinite(n)) return '—';
-  return `${n.toLocaleString('ar-EG', { maximumFractionDigits: 2 })} ج.م`;
+  return `${n.toLocaleString('en-US', { maximumFractionDigits: 2 })} ج.م`;
 }
 
 export function formatDate(value, withTime = false) {
   if (!value) return '—';
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return '—';
-  return d.toLocaleDateString('ar-EG', withTime
+  return d.toLocaleDateString('ar-EG-u-nu-latn', withTime
     ? { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }
     : { year: 'numeric', month: 'short', day: 'numeric' });
 }

@@ -68,5 +68,5 @@ exports.getAll = (Model, modelName = '') =>
     if (endIndex < documentsCount) pagination.next = page + 1;
     if (page > 1) pagination.prev = page - 1;
 
-    res.status(200).json({ results: data.length, paginationResult: pagination, data });
+    res.status(200).json({ results: data.length, totalResults: documentsCount, paginationResult: pagination, data });
   });

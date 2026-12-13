@@ -7,10 +7,11 @@ const { query } = require('./pool');
 const BASE = () => process.env.BASE_URL || `http://localhost:${process.env.PORT || 8000}`;
 
 // Images are stored either as a bare filename (local uploads/ folder) or as a
-// full URL (Supabase Storage). Full URLs are returned unchanged.
+// full URL (Supabase Storage), or as a site-relative path ("/images/...")
+// for catalog photos shipped with the frontend. URLs and paths pass through.
 const fileUrl = (folder) => (file) => {
   if (!file) return null;
-  if (/^https?:\/\//i.test(file)) return file;
+  if (/^https?:\/\//i.test(file) || file.startsWith('/')) return file;
   return `${BASE()}/${folder}/${file}`;
 };
 const brandImage = fileUrl('brands');
