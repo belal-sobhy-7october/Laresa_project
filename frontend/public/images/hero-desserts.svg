@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Patisserie ingredients illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5c4033"/>
+      <stop offset=".55" stop-color="#8b6914"/>
+      <stop offset="1" stop-color="#c4a77d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f6e7c8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f6e7c8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="2" fill="#f6e7c8" fill-opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="640" fill="url(#bg)"/>
+  <rect width="1600" height="640" fill="url(#dots)"/>
+  <circle cx="1220" cy="190" r="330" fill="url(#glow)"/>
+  <circle cx="290" cy="520" r="260" fill="url(#glow)" opacity=".55"/>
+
+  <!-- mixing bowl -->
+  <path d="M170 330h320c-8 148-70 224-160 224S178 478 170 330Z" fill="#f6e7c8" fill-opacity=".92"/>
+  <ellipse cx="330" cy="330" rx="160" ry="34" fill="#fffaf0"/>
+  <path d="M210 330c28-70 80-108 120-108s92 38 120 108" fill="#8b6914" fill-opacity=".35"/>
+
+  <!-- whisk -->
+  <g stroke="#fffaf0" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M470 180 405 330"/>
+    <path d="M405 330c-44-40-40-108 8-138 48 30 52 98 8 138Z"/>
+    <path d="M405 330c-70-16-90-76-56-118 62 6 92 58 56 118Z"/>
+    <path d="M405 330c70-16 90-76 56-118-62 6-92 58-56 118Z"/>
+  </g>
+
+  <!-- cake stand -->
+  <ellipse cx="1120" cy="480" rx="250" ry="34" fill="#fffaf0" fill-opacity=".9"/>
+  <path d="M1080 480h80l18 88h-116l18-88Z" fill="#fffaf0" fill-opacity=".75"/>
+  <ellipse cx="1120" cy="568" rx="120" ry="20" fill="#fffaf0" fill-opacity=".9"/>
+  <path d="M1010 480c0-90 48-150 110-150s110 60 110 150Z" fill="#f6e7c8"/>
+  <path d="M1010 480c0-42 48-72 110-72s110 30 110 72" fill="#8b6914" fill-opacity=".35"/>
+  <circle cx="1120" cy="330" r="24" fill="#ba1a1a" fill-opacity=".85"/>
+
+  <!-- scattered nuts -->
+  <g fill="#f6e7c8" fill-opacity=".75">
+    <ellipse cx="760" cy="520" rx="34" ry="18" transform="rotate(-24 760 520)"/>
+    <ellipse cx="840" cy="565" rx="30" ry="16" transform="rotate(18 840 565)"/>
+    <ellipse cx="910" cy="505" rx="26" ry="14" transform="rotate(-40 910 505)"/>
+    <ellipse cx="1390" cy="470" rx="34" ry="18" transform="rotate(30 1390 470)"/>
+  </g>
+
+  <!-- delicate lines -->
+  <g stroke="#fffaf0" stroke-opacity=".18" stroke-width="2" fill="none">
+    <path d="M0 120c240 80 410-40 640 40s430 0 640-80 320-20 320-20"/>
+    <path d="M0 180c240 80 410-40 640 40s430 0 640-80 320-20 320-20"/>
+  </g>
+</svg>

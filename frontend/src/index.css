@@ -51,6 +51,10 @@
     direction: ltr;
     unicode-bidi: isolate;
   }
+  /* Keep block-level numbers aligned with the surrounding RTL text. */
+  :where([dir='rtl']) .num {
+    text-align: right;
+  }
 }
 
 @layer components {

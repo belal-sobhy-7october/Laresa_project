@@ -10,6 +10,7 @@ const LICENSES = {
   pdm: () => ['Public Domain Mark 1.0', 'https://creativecommons.org/publicdomain/mark/1.0/'],
   unsplash: () => ['Unsplash License', 'https://unsplash.com/license'],
   pexels: () => ['Pexels License', 'https://www.pexels.com/license/'],
+  freepik: () => ['Freepik Free License', 'https://www.freepik.com/legal/terms-of-use'],
 };
 
 const GROUPS = ['hero', 'categories', 'products'];
