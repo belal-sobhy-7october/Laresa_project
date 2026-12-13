@@ -1,0 +1,362 @@
+[
+  {
+    "kind": "hero",
+    "id": "hero-1",
+    "title": "Home banner",
+    "source": "unsplash",
+    "author": "Elena Leya",
+    "url": "https://unsplash.com/photos/a-pile-of-chocolate-sitting-on-top-of-a-piece-of-paper-kNw0fPSsRvc",
+    "license": "unsplash"
+  },
+  {
+    "kind": "hero",
+    "id": "hero-2",
+    "title": "Sign-in banner",
+    "source": "unsplash",
+    "author": "Monika Grabkowska",
+    "url": "https://unsplash.com/photos/brown-mixing-bowl-with-eggs-and-flour-with-whisk-neu4T59mTcY",
+    "license": "unsplash"
+  },
+  {
+    "kind": "hero",
+    "id": "hero-3",
+    "title": "Syrian sweets banner",
+    "source": "unsplash",
+    "author": "Syed F Hashemi",
+    "url": "https://unsplash.com/photos/brown-and-green-bread-with-green-leaves-bGAPRnJITpQ",
+    "license": "unsplash"
+  },
+  {
+    "kind": "hero",
+    "id": "hero-4",
+    "title": "Contact banner",
+    "source": "pexels",
+    "author": "Doralin Tunas",
+    "url": "https://www.pexels.com/photo/baking-ingredients-on-brown-wooden-table-10105463/",
+    "license": "pexels"
+  },
+  {
+    "kind": "hero",
+    "id": "hero-5",
+    "title": "Ramadan banner",
+    "source": "pexels",
+    "author": "Zak Chapman",
+    "url": "https://www.pexels.com/photo/close-up-photo-of-raisins-and-dates-2291592/",
+    "license": "pexels"
+  },
+  {
+    "kind": "categories",
+    "id": "9e382b04-ac90-4abd-b54a-c432290c6d3c",
+    "title": "Baking ingredients",
+    "source": "freepik",
+    "author": "azerbaijan_stockers",
+    "url": "https://www.magnific.com/free-photo/ingredients-baking_6694056.htm",
+    "license": "freepik"
+  },
+  {
+    "kind": "categories",
+    "id": "cda598fc-4c24-41f8-95cf-fc79af580c27",
+    "title": "Baking tools",
+    "source": "unsplash",
+    "author": "Sixteen Miles Out",
+    "url": "https://unsplash.com/photos/baking-ingredients-and-tools-arranged-on-a-white-surface-KH9iqmoE374",
+    "license": "unsplash"
+  },
+  {
+    "kind": "categories",
+    "id": "4db70a12-9eef-46cb-9017-313969b7ed63",
+    "title": "Cake decoration",
+    "source": "unsplash",
+    "author": "Jr R",
+    "url": "https://unsplash.com/photos/pink-and-white-cupcakes-on-brown-wooden-tray-IVcI_J7ETLg",
+    "license": "unsplash"
+  },
+  {
+    "kind": "categories",
+    "id": "d0c55d69-346b-42f6-8c75-9e2d0d15dc2c",
+    "title": "Nuts",
+    "source": "unsplash",
+    "author": "Naveena V",
+    "url": "https://unsplash.com/photos/four-bowls-of-assorted-nuts-on-a-dark-surface-rapNRod3W1s",
+    "license": "unsplash"
+  },
+  {
+    "kind": "categories",
+    "id": "86b5728f-199f-488e-acdb-ad0d350a0674",
+    "title": "Packaging",
+    "source": "unsplash",
+    "author": "Glen Carrie",
+    "url": "https://unsplash.com/photos/several-boxes-of-assorted-cupcakes-on-a-table-bWOiRBiEFwo",
+    "license": "unsplash"
+  },
+  {
+    "kind": "categories",
+    "id": "d01769dc-5166-452a-bada-9bdef64d54cb",
+    "title": "Ramadan products",
+    "source": "freepik",
+    "author": "freepik",
+    "url": "https://www.magnific.com/free-photo/close-up-candle-snacks-ramadan_6968445.htm",
+    "license": "freepik"
+  },
+  {
+    "kind": "categories",
+    "id": "0b4af107-b7c4-4354-95bb-e1d4d5312448",
+    "title": "Syrian products",
+    "source": "unsplash",
+    "author": "Chez Le Libanais",
+    "url": "https://unsplash.com/photos/baklava-pastries-with-crushed-pistachios-pznb7gyc3kg",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "cd9dae37-a786-4c6f-ba7f-ca8aa1ef30b9",
+    "title": "Gel food colors",
+    "source": "pexels",
+    "author": "Talha Kuğu",
+    "url": "https://www.pexels.com/photo/colorful-gel-tubes-on-shelf-in-store-38545247/",
+    "license": "pexels"
+  },
+  {
+    "kind": "products",
+    "id": "3d172c78-f6c4-4faa-8860-580421922ba6",
+    "title": "Orange gelatin",
+    "source": "unsplash",
+    "author": "Людмила Гуцалюк",
+    "url": "https://unsplash.com/photos/a-white-plate-topped-with-three-small-desserts-FOCmrEWFnCw",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "fb945a53-a862-4348-9e0c-fbbeae5c8f0d",
+    "title": "Milk chocolate",
+    "source": "unsplash",
+    "author": "Tetiana Bykovets",
+    "url": "https://unsplash.com/photos/a-bar-of-chocolate-next-to-a-pile-of-nuts-7LKpstdOad0",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "140f362a-1d4e-4ccf-80fe-8f6270e71040",
+    "title": "Dark chocolate",
+    "source": "unsplash",
+    "author": "Tetiana Bykovets",
+    "url": "https://unsplash.com/photos/brown-and-gray-wood-on-white-surface-qn10R9TGJ7o",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "54e7aca2-8c0b-4053-97f5-5a4142165933",
+    "title": "Cocoa powder",
+    "source": "freepik",
+    "author": "freepik",
+    "url": "https://www.magnific.com/free-photo/cocoa-powder-ceramic-bowl_4822095.htm",
+    "license": "freepik"
+  },
+  {
+    "kind": "products",
+    "id": "805203ac-c636-44ce-afdb-f2930600e712",
+    "title": "Whipped cream",
+    "source": "freepik",
+    "author": "freepik",
+    "url": "https://www.magnific.com/free-photo/mixer-near-whipped-cream_1757861.htm",
+    "license": "freepik"
+  },
+  {
+    "kind": "products",
+    "id": "5405706d-ae00-452a-b1e1-cfceaf64b141",
+    "title": "Vanilla extract",
+    "source": "unsplash",
+    "author": "sidath vimukthi",
+    "url": "https://unsplash.com/photos/a-spoon-is-sitting-in-a-bowl-of-red-liquid-jLQ6_9mMbjQ",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "3336a267-976e-4db8-a368-da0c5fd8e56b",
+    "title": "Silicone spatula",
+    "source": "unsplash",
+    "author": "Jenny Pace",
+    "url": "https://unsplash.com/photos/pink-blue-and-white-plastic-ladles-in-stainless-container-9nDtvoNPii8",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "f4245c70-be13-4bd8-9215-4961fa11fdf1",
+    "title": "Rectangular non-stick tray",
+    "source": "freepik",
+    "author": "freepik",
+    "url": "https://www.magnific.com/free-photo/top-view-chocolate-chips-cookies-dough_31843214.htm",
+    "license": "freepik"
+  },
+  {
+    "kind": "products",
+    "id": "3903536e-e8b4-4fe3-ae56-2bcffd6b6c82",
+    "title": "Springform pan",
+    "source": "pexels",
+    "author": "Nati",
+    "url": "https://www.pexels.com/photo/cake-with-pears-in-form-15560048/",
+    "license": "pexels"
+  },
+  {
+    "kind": "products",
+    "id": "364f721d-956a-4685-b939-1480f79ae3a1",
+    "title": "Hand mixer",
+    "source": "unsplash",
+    "author": "UAE Snapper",
+    "url": "https://unsplash.com/photos/white-apple-earpods-beside-bread-on-white-ceramic-plate-H9tFXVU9NPg",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "cf6bf3aa-d8fa-404d-b445-324e7200e19a",
+    "title": "Kitchen scale",
+    "source": "pexels",
+    "author": "Klaus Nielsen",
+    "url": "https://www.pexels.com/photo/electronic-scales-with-heap-of-sugar-6303718/",
+    "license": "pexels"
+  },
+  {
+    "kind": "products",
+    "id": "e667e747-93ff-41a0-bb95-38dbd256ef35",
+    "title": "Chocolate sprinkles",
+    "source": "unsplash",
+    "author": "James Trenda",
+    "url": "https://unsplash.com/photos/a-large-pile-of-coffee-beans-0RyDiTMyhJE",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "5ac58ec8-ab19-42f3-be42-d94861f895b9",
+    "title": "Hazelnuts",
+    "source": "unsplash",
+    "author": "Mockup Graphics",
+    "url": "https://unsplash.com/photos/brown-almond-nuts-on-white-surface-nuaxGRQ9elM",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "7afc3064-ea2b-4cab-8dd8-0dc335e0590e",
+    "title": "Walnut halves",
+    "source": "unsplash",
+    "author": "engin akyurt",
+    "url": "https://unsplash.com/photos/a-close-up-of-a-bunch-of-walnuts-2IY8czy_0-o",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "e50fcee1-7eff-4e4a-8f45-087358037913",
+    "title": "Pistachios in shell",
+    "source": "unsplash",
+    "author": "Mockup Graphics",
+    "url": "https://unsplash.com/photos/brown-wooden-round-bowl-with-white-beans-Dhs0h7LdlN4",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "f2706c4c-2c0c-4f20-b9dc-2536d6ae6d70",
+    "title": "Almonds",
+    "source": "unsplash",
+    "author": "Naveena V",
+    "url": "https://unsplash.com/photos/a-white-bowl-filled-with-almonds-on-a-gray-surface-f1qv-CxCYO0",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "584f28c1-49cd-4916-94f8-b20ea3c7f3f7",
+    "title": "Mixed nuts",
+    "source": "unsplash",
+    "author": "Annie Spratt",
+    "url": "https://unsplash.com/photos/a-mixture-of-nuts-and-nutshells-in-a-bowl-NvZuKy9mV3A",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "6540004c-9c00-46ec-b45d-be2699b2efb5",
+    "title": "Cellophane bags",
+    "source": "unsplash",
+    "author": "Giedre Kupstyte",
+    "url": "https://unsplash.com/photos/brown-round-fruit-in-clear-plastic-pack-bahhsQummBE",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "95fb57fd-d386-4339-bc78-60132e7bfeec",
+    "title": "Thank-you stickers",
+    "source": "unsplash",
+    "author": "Sticker it",
+    "url": "https://unsplash.com/photos/a-heart-shaped-cookie-with-a-message-hpbPXPYoC0U",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "127a6db8-fcfc-4e71-a5ec-a4ca03c3373a",
+    "title": "Oriental sweets box",
+    "source": "unsplash",
+    "author": "Екатерина Коробова",
+    "url": "https://unsplash.com/photos/a-tray-of-cookies-lqd04yzJrYo",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "7ccbfaa4-8de3-4281-8835-f38b22a39557",
+    "title": "Cake boxes",
+    "source": "pexels",
+    "author": "Natalia S",
+    "url": "https://www.pexels.com/photo/delicious-brownies-in-kraft-box-on-table-31703552/",
+    "license": "pexels"
+  },
+  {
+    "kind": "products",
+    "id": "3ccad189-0066-4e29-b432-d6036963b428",
+    "title": "Dates",
+    "source": "unsplash",
+    "author": "Mina Rad",
+    "url": "https://unsplash.com/photos/a-cupcake-with-chocolate-candies-QEtgvzAJJks",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "a654fe8a-6657-4b49-83dd-3a19dc2fedd7",
+    "title": "Kunafa & qatayef",
+    "source": "pexels",
+    "author": "Anthony Rahayel",
+    "url": "https://www.pexels.com/photo/middle-eastern-dessert-platter-with-assorted-sweets-36355420/",
+    "license": "pexels"
+  },
+  {
+    "kind": "products",
+    "id": "30516326-790a-439c-8bae-1469a9e81f6b",
+    "title": "Qamar el-din",
+    "source": "freepik",
+    "author": "azerbaijan_stockers",
+    "url": "https://www.magnific.com/free-photo/caucasian-fruit-lavash-with-yellow-peaches-white-plate-marble_10071813.htm",
+    "license": "freepik"
+  },
+  {
+    "kind": "products",
+    "id": "8f61c950-97be-4ddd-b3c7-c8793c02d418",
+    "title": "Ghee",
+    "source": "pexels",
+    "author": "Galiya Tenisheva",
+    "url": "https://www.pexels.com/photo/bowls-with-liquid-and-food-ingredients-20689447/",
+    "license": "pexels"
+  },
+  {
+    "kind": "products",
+    "id": "bcd70c3a-ace1-4c37-b3f6-30e27635124e",
+    "title": "Shelled pistachios",
+    "source": "unsplash",
+    "author": "Joanna Kosinska",
+    "url": "https://unsplash.com/photos/green-and-brown-fruits-oPsaQVRaXKI",
+    "license": "unsplash"
+  },
+  {
+    "kind": "products",
+    "id": "1dd29c18-0a01-4814-ab9d-61425c863917",
+    "title": "Sugar syrup (attar)",
+    "source": "pexels",
+    "author": "Alimurat Üral",
+    "url": "https://www.pexels.com/photo/a-traditional-homemade-baklava-16583707/",
+    "license": "pexels"
+  }
+]
