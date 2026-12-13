@@ -36,7 +36,7 @@ export default function StoreLayout() {
       </a>
       {!bare && <AnnouncementBar />}
       <Header />
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 overflow-x-clip">
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>

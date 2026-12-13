@@ -582,7 +582,7 @@ function ProductView({ product, onReviewed }) {
         />
       </div>
 
-      <section className="shell mt-5 grid gap-8 md:mt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
+      <section className="shell mt-5 grid grid-cols-[minmax(0,1fr)] gap-8 md:mt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
         <Gallery images={images} title={product.title} soldOut={soldOut} />
         <BuyBox
           product={product}
@@ -615,7 +615,7 @@ function ProductView({ product, onReviewed }) {
 
       {/* Mobile sticky purchase bar */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-30 border-t border-line-soft bg-cream-50/95 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 shadow-[0_-12px_30px_-18px_rgba(30,21,16,0.35)] backdrop-blur-xl transition-transform duration-500 ease-out-expo lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-line-soft bg-cream-50/95 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 shadow-[0_-12px_30px_-18px_rgba(30,21,16,0.35)] backdrop-blur-xl transition-transform duration-500 ease-out-expo lg:hidden ${
           barVisible ? 'translate-y-0' : 'translate-y-full'
         }`}
       >

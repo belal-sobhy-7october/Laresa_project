@@ -13,7 +13,7 @@ export default function Footer() {
 
   return (
     <footer className="relative mt-24 overflow-hidden bg-ink text-cream-50 grain lg:mt-32">
-      <div className="pointer-events-none absolute -top-40 start-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true" />
 
       <div className="shell relative">
         {/* Community band */}
