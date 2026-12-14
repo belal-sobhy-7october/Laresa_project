@@ -1,5 +1,5 @@
 const asyncHandler = require('express-async-handler');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('crypto');
 const sharp = require('sharp');
 const { saveImage } = require('../utils/imageStorage');
 
